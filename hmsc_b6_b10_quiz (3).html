@@ -1,0 +1,438 @@
+<title>HMSC 主題冊6・10 溫習站</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+/* Layout: single centred column (max 640px); one card per screen — menu, question, result slip. Light-only by design for classroom projection. */
+:root{
+  color-scheme: light;
+  --bg:#EEF3F7;         /* cool paper */
+  --surface:#FFFFFF;
+  --ink:#16324A;        /* navy text */
+  --muted:#5C7187;
+  --line:#D5E0EA;
+  --navy:#1F4E79;       /* school navy */
+  --teal:#1E7A86;       /* school teal */
+  --teal-soft:#E3F2F3;
+  --ok:#1E8A4C; --ok-soft:#E4F4EA;
+  --bad:#C0392B; --bad-soft:#FBE9E7;
+  --gold:#B7791F;
+  --f-body:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;
+  --f-num:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --r:14px;
+}
+*{box-sizing:border-box}
+html,body{background:var(--bg);color:var(--ink)}
+body{font-family:var(--f-body);font-size:16px;line-height:1.6;padding-inline:16px;padding-block:20px 40px}
+.wrap{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.num{font-family:var(--f-num);font-variant-numeric:tabular-nums}
+
+/* header */
+.mast{display:flex;align-items:center;gap:12px;padding:4px 2px}
+.badge{flex:none;width:46px;height:46px;border-radius:12px;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:900;font-size:13px;letter-spacing:.04em;line-height:1.1;text-align:center}
+.mast h1{margin:0;font-size:1.25rem;font-weight:900;color:var(--navy);text-wrap:balance}
+.mast p{margin:0;font-size:.85rem;color:var(--muted)}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:0 1px 2px rgba(22,50,74,.05)}
+
+/* menu */
+.menu-intro{margin:0 0 14px;color:var(--muted);font-size:.92rem}
+.groups{display:grid;gap:14px}
+.grp{--c:var(--navy);--c-soft:#E6EEF6;--c-hover:#D6E3F0;border:1.5px solid var(--c);border-radius:14px;background:var(--c-soft);overflow:hidden}
+.g-type{--c:#1E7A86;--c-soft:#E3F2F3;--c-hover:#CFE9EB}
+.g-book{--c:#A8641A;--c-soft:#FBF1E4;--c-hover:#F5E2C8}
+.gh{display:flex;align-items:center;gap:12px;background:var(--c);color:#fff;padding:10px 14px}
+.gh .gn{flex:none;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.22);display:grid;place-items:center;font-family:var(--f-num);font-weight:600}
+.gh b{display:block;font-size:1.02rem;letter-spacing:.04em}
+.gh span:not(.gn){display:block;font-size:.78rem;opacity:.85}
+.modes{display:grid;gap:8px;padding:10px}
+.mode{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--surface);border:1.5px solid transparent;border-radius:10px;padding:12px 14px;color:var(--ink);transition:border-color .15s,background .15s}
+.mode:hover{border-color:var(--c);background:var(--c-hover)}
+.mode .cnt{flex:none;min-width:52px;text-align:center;font-family:var(--f-num);font-weight:600;font-size:1.15rem;color:var(--c)}
+.mode .cnt small{display:block;font-family:var(--f-body);font-size:.68rem;color:var(--muted);font-weight:500;letter-spacing:.05em}
+.mode b{display:block;font-size:1rem}
+.mode span.d{font-size:.82rem;color:var(--muted)}
+
+/* quiz */
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:.9rem;color:var(--muted)}
+.bar .left{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.chip{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.78rem;font-weight:700;background:var(--teal-soft);color:var(--teal)}
+.chip.fill{background:#EEE8F7;color:#5B3F8C}
+.chip.bk{background:#E6EEF6;color:var(--navy)}
+.prog{height:6px;background:var(--line);border-radius:6px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--teal);width:0;transition:width .3s}
+.qno{font-size:.85rem;color:var(--muted);font-weight:700;letter-spacing:.06em}
+.qtext{font-size:1.15rem;font-weight:700;margin:6px 0 16px;white-space:pre-line;text-wrap:pretty}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--ink);font-size:1rem}
+.opt:hover:not(:disabled){border-color:var(--teal)}
+.opt .L{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--bg);font-family:var(--f-num);font-weight:600;color:var(--navy)}
+.opt:disabled{cursor:default}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.right .L{background:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt.wrong .L{background:var(--bad);color:#fff}
+.sent{font-size:1.1rem;line-height:2.4;font-weight:500}
+.blank{display:inline-block;vertical-align:baseline;font:inherit;font-weight:700;color:var(--navy);border:none;border-bottom:2px solid var(--teal);background:var(--teal-soft);border-radius:6px 6px 0 0;padding:0 8px;margin:0 4px;width:9em;max-width:100%;line-height:1.7;text-align:center}
+.blank.ok{border-color:var(--ok);background:var(--ok-soft);color:var(--ok)}
+.blank.no{border-color:var(--bad);background:var(--bad-soft);color:var(--bad);text-decoration:line-through}
+.fix{display:inline-block;color:var(--ok);font-weight:700;font-size:.95rem;margin-right:4px}
+.hint{font-size:.8rem;color:var(--muted);margin-top:8px}
+.fb{margin-top:16px;border-radius:12px;padding:12px 14px;font-size:.95rem}
+.fb.ok{background:var(--ok-soft);color:#14573A}
+.fb.no{background:var(--bad-soft);color:#7A2318}
+.fb b{display:block;margin-bottom:2px}
+.actions{display:flex;gap:10px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
+.btn{border:none;border-radius:10px;padding:11px 20px;font-weight:700;background:var(--navy);color:#fff}
+.btn:hover{background:#18405F}
+.btn.ghost{background:transparent;color:var(--navy);border:1.5px solid var(--line)}
+.btn.ghost:hover{border-color:var(--navy);background:transparent}
+.btn.teal{background:var(--teal)}
+.btn:disabled{opacity:.45;cursor:default}
+
+/* result slip */
+.slip{background:var(--surface);border:2px solid var(--navy);border-radius:var(--r);overflow:hidden}
+.slip-head{background:var(--navy);color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.slip-head h2{margin:0;font-size:1.15rem;font-weight:900}
+.slip-head span{font-size:.8rem;color:#CFE3F2}
+.slip-body{padding:18px 20px;display:grid;gap:16px}
+.fields{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px 14px}
+.fld{display:flex;flex-direction:column;min-width:0}
+.fld label{font-size:.72rem;letter-spacing:.1em;color:var(--muted);font-weight:700}
+.fld input{font:inherit;font-weight:700;font-size:1.05rem;color:var(--ink);border:none;border-bottom:2px solid var(--line);background:transparent;padding:4px 2px;width:100%;min-width:0}
+.fld input:focus{border-color:var(--teal);outline:none}
+.fld input::placeholder{color:#AFBFCD;font-weight:500}
+.fld.wide{grid-column:1/-1}
+.score{display:flex;align-items:center;gap:18px;padding:14px 16px;border-radius:12px;background:var(--teal-soft)}
+.ring{flex:none;width:92px;height:92px}
+.score .big{font-family:var(--f-num);font-weight:600;font-size:2.2rem;line-height:1;color:var(--navy)}
+.score .big small{font-size:1rem;color:var(--muted)}
+.score .grade{display:inline-block;margin-top:6px;font-weight:900;padding:2px 12px;border-radius:999px;background:var(--navy);color:#fff;font-size:.9rem}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.stat .k{font-size:.72rem;color:var(--muted);font-weight:700;letter-spacing:.06em}
+.stat .v{font-family:var(--f-num);font-weight:600;font-size:1.1rem}
+.wrongs{font-size:.88rem;color:var(--muted)}
+.wrongs b{color:var(--ink)}
+.slip-foot{border-top:1px dashed var(--line);padding:10px 20px;font-size:.75rem;color:var(--muted);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.tip{font-size:.85rem;color:var(--muted);text-align:center}
+
+.review h3{margin:0 0 10px;font-size:1rem;color:var(--navy)}
+.ri{border-top:1px solid var(--line);padding:12px 0;display:grid;gap:4px;font-size:.93rem}
+.ri:first-of-type{border-top:none;padding-top:0}
+.ri .rq{font-weight:700}
+.ri .ya{color:var(--bad)}
+.ri .ca{color:var(--ok);font-weight:700}
+.ri .ex{color:var(--muted);font-size:.85rem}
+
+@media (max-width:480px){
+  .fields{grid-template-columns:1fr 1fr}
+  .fields .fld:first-child{grid-column:1/-1}
+  .stats{grid-template-columns:1fr 1fr 1fr}
+  .score{gap:12px}.ring{width:76px;height:76px}
+  .qtext{font-size:1.05rem}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header class="mast">
+    <div class="badge">健社<br>HMSC</div>
+    <div>
+      <h1>主題冊6・10 溫習站</h1>
+      <p>健康的社區 ／ 健康護理制度　·　選擇題 50 題＋填充題 20 題</p>
+    </div>
+  </header>
+
+  <!-- MENU -->
+  <section id="menu" class="card">
+    <p class="menu-intro">揀一個模式開始。每題作答後即時顯示答案同解說，最後會出一張成績單，填好姓名後可以 cap 圖交畀老師。</p>
+    <div class="groups">
+      <div class="grp g-mix">
+        <div class="gh"><span class="gn">1</span><div><b>綜合測驗</b><span>選擇題＋填充題混合，兩本主題冊一齊考</span></div></div>
+        <div class="modes">
+          <button class="mode" data-mode="rand20" id="m-rand20"><div class="cnt">20<small>題</small></div><div><b>隨機 20 題</b><span class="d">14 題選擇題＋6 題填充題，每次抽題不同</span></div></button>
+          <button class="mode" data-mode="all" id="m-all"><div class="cnt">70<small>題</small></div><div><b>全題庫測驗</b><span class="d">50 題選擇題＋20 題填充題，次序隨機</span></div></button>
+        </div>
+      </div>
+      <div class="grp g-type">
+        <div class="gh"><span class="gn">2</span><div><b>按題型練習</b><span>集中操練一種題型</span></div></div>
+        <div class="modes">
+          <button class="mode" data-mode="mc" id="m-mc"><div class="cnt">50<small>MC</small></div><div><b>只做選擇題</b><span class="d">主題冊6 共 26 題、主題冊10 共 24 題</span></div></button>
+          <button class="mode" data-mode="fill" id="m-fill"><div class="cnt">20<small>填充</small></div><div><b>只做填充題</b><span class="d">共 34 個空格，要用筆記入面嘅準確用語</span></div></button>
+        </div>
+      </div>
+      <div class="grp g-book">
+        <div class="gh"><span class="gn">3</span><div><b>按主題冊溫習</b><span>逐本溫，包括該冊全部選擇題及填充題</span></div></div>
+        <div class="modes">
+          <button class="mode" data-mode="bk6" id="m-bk6"><div class="cnt">36<small>題</small></div><div><b>主題冊6　健康的社區</b><span class="d">傳染病、免疫系統、疫苗、三層預防、3R</span></div></button>
+          <button class="mode" data-mode="bk10" id="m-bk10"><div class="cnt">34<small>題</small></div><div><b>主題冊10　健康護理制度</b><span class="d">三層醫療、醫療融資、融資模式、公私營協作</span></div></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz" hidden>
+    <div class="card" style="display:grid;gap:12px">
+      <div class="bar">
+        <div class="left"><span class="qno num" id="qno">第 1 題 / 20</span><span class="chip" id="qtype">選擇題</span><span class="chip bk" id="qbk">主題冊6</span></div>
+        <div class="num" id="qscore">得分 0</div>
+      </div>
+      <div class="prog"><i id="progbar"></i></div>
+      <div id="qbody"></div>
+      <div id="qfb"></div>
+      <div class="actions">
+        <button class="btn ghost" id="quit">返回主選單</button>
+        <button class="btn teal" id="check" hidden>提交答案</button>
+        <button class="btn" id="next" hidden>下一題 ➔</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULT -->
+  <section id="result" hidden>
+    <div class="wrap" style="gap:14px">
+      <div class="slip" id="slip">
+        <div class="slip-head"><h2>測驗成績單</h2><span id="r-mode">隨機 20 題</span></div>
+        <div class="slip-body">
+          <div class="fields">
+            <div class="fld"><label for="f-name">學生姓名</label><input id="f-name" placeholder="請輸入姓名" autocomplete="off"></div>
+            <div class="fld"><label for="f-class">班別</label><input id="f-class" placeholder="例：5A" autocomplete="off"></div>
+            <div class="fld"><label for="f-no">學號</label><input id="f-no" placeholder="例：12" autocomplete="off" inputmode="numeric"></div>
+            <div class="fld wide"><label for="f-time">紀錄時間</label><input id="f-time" class="num" autocomplete="off"></div>
+          </div>
+          <div class="score">
+            <svg class="ring" viewBox="0 0 100 100" aria-hidden="true">
+              <circle cx="50" cy="50" r="42" fill="none" stroke="#D5E0EA" stroke-width="10"/>
+              <circle id="ringv" cx="50" cy="50" r="42" fill="none" stroke="#1E7A86" stroke-width="10" stroke-linecap="round" stroke-dasharray="0 264" transform="rotate(-90 50 50)"/>
+              <text id="ringt" x="50" y="57" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-weight="600" font-size="20" fill="#1F4E79">0%</text>
+            </svg>
+            <div>
+              <div class="big num" id="r-score">0<small> / 0 分</small></div>
+              <span class="grade" id="r-grade">—</span>
+            </div>
+          </div>
+          <div class="stats">
+            <div class="stat"><div class="k">選擇題</div><div class="v" id="r-mc">0/0</div></div>
+            <div class="stat"><div class="k">填充空格</div><div class="v" id="r-fill">0/0</div></div>
+            <div class="stat"><div class="k">用時</div><div class="v" id="r-time">0:00</div></div>
+          </div>
+          <div class="wrongs" id="r-wrongs"></div>
+        </div>
+        <div class="slip-foot"><span>健康管理與社會關懷（HMSC）· 主題冊6、10</span><span>選擇題每題 1 分；填充題每空格 1 分</span></div>
+      </div>
+      <p class="tip">填好姓名、班別、學號後，cap 圖呢張成績單交畀老師。</p>
+      <div class="actions" style="justify-content:center;margin-top:0">
+        <button class="btn ghost" id="home">返回主選單</button>
+        <button class="btn teal" id="redo">重做錯題</button>
+        <button class="btn" id="again">再做一次</button>
+      </div>
+      <div class="card review" id="review"></div>
+    </div>
+  </section>
+</div>
+
+<script>
+const BANK = {"mc": [{"id": 1, "bk": 6, "q": "以下哪一種疾病由真菌引起？", "o": ["霍亂", "足癬", "瘧疾", "日本腦炎"], "a": 1, "e": "足癬、念珠菌症由真菌引起；霍亂屬細菌，瘧疾屬寄生蟲，日本腦炎屬病毒。", "f": false}, {"id": 2, "bk": 6, "q": "以下哪一種疾病由寄生蟲引起？", "o": ["傷寒", "梅毒", "瘧疾", "流行性感冒"], "a": 2, "e": "瘧疾、痢疾由寄生蟲引起；傷寒、梅毒屬細菌，流感屬病毒。", "f": false}, {"id": 3, "bk": 6, "q": "以下哪一組疾病全部由病毒引起？", "o": ["霍亂、傷寒", "梅毒、結核病", "甲型肝炎、日本腦炎", "足癬、念珠菌症"], "a": 2, "e": "甲型肝炎、日本腦炎均由病毒引起；霍亂、傷寒、梅毒、結核病屬細菌。", "f": false}, {"id": 4, "bk": 6, "q": "甲型肝炎主要經以下哪種途徑傳播？", "o": ["血液或體液傳播", "病媒傳播", "飛沫傳播", "食物或水源傳播"], "a": 3, "e": "甲型肝炎屬食物或水源傳播（糞口途徑），與乙型／丙型肝炎的血液體液傳播不同。", "f": false}, {"id": 5, "bk": 6, "q": "以下哪一組疾病同屬血液或體液傳播？", "o": ["乙型肝炎、梅毒", "甲型肝炎、霍亂", "日本腦炎、瘧疾", "流行性感冒、足癬"], "a": 0, "e": "乙型肝炎、丙型肝炎、梅毒、愛滋病屬血液或體液傳播。", "f": false}, {"id": 6, "bk": 6, "q": "結核病可透過以下哪些途徑傳播？\n(1) 飛沫傳播　(2) 空氣傳播　(3) 病媒傳播", "o": ["只有 (1)", "只有 (1) 和 (2)", "只有 (2) 和 (3)", "(1)、(2) 和 (3)"], "a": 1, "e": "結核病同時列於飛沫傳播及空氣傳播，不屬病媒傳播。", "f": true}, {"id": 7, "bk": 6, "q": "以下哪一項不是愛滋病的傳播途徑？", "o": ["性傳播", "血液傳播", "母嬰傳播", "病媒傳播"], "a": 3, "e": "愛滋病傳播途徑包括性傳播、血液傳播及母嬰傳播。", "f": true}, {"id": 8, "bk": 6, "q": "愛滋病（AIDS）由以下哪種病原體引起？", "o": ["細菌", "人類免疫缺乏病毒（HIV）", "真菌", "寄生蟲"], "a": 1, "e": "愛滋病（後天免疫力缺乏症）由人類免疫缺乏病毒（HIV）引起。", "f": false}, {"id": 9, "bk": 6, "q": "病原體「由一個宿主感染另一個宿主的能力」稱為", "o": ["致病力", "毒力", "傳染力", "免疫力"], "a": 2, "e": "傳染力指病原體由一個宿主感染另一個宿主的能力。", "f": false}, {"id": 10, "bk": 6, "q": "「由病原體引發的疾病之嚴重性」稱為", "o": ["毒力", "傳染力", "致病力", "暴露程度"], "a": 0, "e": "毒力指由病原體引發的疾病之嚴重性；致病力指侵入人體後能引起疾病的能力。", "f": false}, {"id": 11, "bk": 6, "q": "在傳染病三角中，「免疫力」屬於哪一元素的考慮因素？", "o": ["病原體", "宿主", "環境及傳播途徑", "以上皆不是"], "a": 1, "e": "宿主的考慮因素包括暴露於病原體的程度及免疫力。", "f": true}, {"id": 12, "bk": 6, "q": "運用傳染病三角解釋登革熱的發生，以下哪一項屬於「環境」？", "o": ["登革熱病毒", "受登革熱病毒感染的人類", "能令帶有登革熱病毒的蚊子滋生的環境", "人體的白血球"], "a": 2, "e": "病原體＝登革熱病毒；宿主＝受感染的人類；環境＝令病媒（蚊子）滋生的環境。", "f": false}, {"id": 13, "bk": 6, "q": "以下哪一項屬於免疫系統生理屏障中的「化學性屏障」？", "o": ["鼻毛阻擋異物", "眼淚沖掉異物", "黏液黏住病原體", "胃酸殺菌"], "a": 3, "e": "化學性屏障包括汗水抗菌、皮脂及胃酸殺菌；其餘三項屬物理性屏障。", "f": false}, {"id": 14, "bk": 6, "q": "在炎性反應中，白血球會", "o": ["變為巨噬細胞，消化病原體", "分泌汗水抗菌", "製造黏液黏住病原體", "分泌胃酸殺菌"], "a": 0, "e": "炎性反應：白血球變為巨噬細胞，消化病原體。", "f": false}, {"id": 15, "bk": 6, "q": "以下哪一項屬於針對特定病原體的防禦工作？", "o": ["皮脂殺菌", "淋巴細胞製造抗體攻擊特定病原體", "眼淚沖掉異物", "巨噬細胞消化病原體"], "a": 1, "e": "免疫反應由淋巴 T 細胞和 B 細胞負責，製造抗體攻擊特定病原體，屬針對性防禦。", "f": false}, {"id": 16, "bk": 6, "q": "疫苗能令人體產生免疫力，是因為疫苗含有某病毒的", "o": ["抗體", "抗原", "白血球", "抗生素"], "a": 1, "e": "疫苗含有某病毒的抗原，刺激部分白血球變成記憶細胞。", "f": false}, {"id": 17, "bk": 6, "q": "以下哪一項正確描述再次接觸同一病原體後的抗體反應？", "o": ["原發反應，抗體上升幅度較小", "原發反應，抗體數量急升", "續發反應，抗體數量急升且維持較久", "續發反應，抗體上升幅度較小且很快消失"], "a": 2, "e": "首次接種出現原發反應（上升幅度較小）；再次接觸出現續發反應（急升且維持較久）。", "f": true}, {"id": 18, "bk": 6, "q": "為確保有充足時間產生足夠抗體，應在流感高峰期前多久接種疫苗？", "o": ["至少兩天", "至少一星期", "至少兩星期", "至少六個月"], "a": 2, "e": "應至少在高峰期前兩星期接種。", "f": true}, {"id": 19, "bk": 6, "q": "以下哪些是接種疫苗達致群體免疫的過程？\n(1) 疫苗減少某病毒的數量\n(2) 減少該病毒在未接種人士之間擴散\n(3) 該病毒無法由已感染者傳播開去，傳播鏈中斷", "o": ["只有 (1) 和 (2)", "只有 (1) 和 (3)", "只有 (2) 和 (3)", "(1)、(2) 和 (3)"], "a": 3, "e": "三項均為群體免疫形成的步驟（各 1 分）。", "f": true}, {"id": 20, "bk": 6, "q": "以下哪一項疫苗屬於香港兒童免疫接種計劃？", "o": ["卡介苗", "黃熱病疫苗", "狂犬病疫苗", "霍亂疫苗"], "a": 0, "e": "兒童免疫接種計劃包括卡介苗、乙型肝炎疫苗、HPV 疫苗等，由衞生署母嬰健康院執行。", "f": false}, {"id": 21, "bk": 6, "q": "以下哪一項屬於非傳染病「不可改變」的風險因素？", "o": ["吸煙", "缺乏運動", "遺傳", "長期壓力"], "a": 2, "e": "不可改變：遺傳、年齡、性別；其餘屬可改變的風險因素。", "f": false}, {"id": 22, "bk": 6, "q": "就傳染病而言，「進行疾病快速測試」屬於哪一階段預防？", "o": ["第一階段預防", "第二階段預防", "第三階段預防", "不屬任何階段"], "a": 1, "e": "快速測試能及早偵出疾病，屬第二階段預防。", "f": true}, {"id": 23, "bk": 6, "q": "中途宿舍幫助精神障礙患者重返社會，屬於哪一階段預防？", "o": ["第一階段預防", "第二階段預防", "第三階段預防", "不屬任何階段"], "a": 2, "e": "第三階段預防旨在讓患者得到適當康復，改善生活質素。", "f": true}, {"id": 24, "bk": 6, "q": "「為成員國訂定參考標準及指引」是以下哪一個組織的角色？", "o": ["衞生署衞生防護中心", "世界衞生組織", "醫院管理局", "國際健康促進與教育聯盟"], "a": 1, "e": "此為國際層面世界衞生組織（WHO）的角色。", "f": false}, {"id": 25, "bk": 6, "q": "衞生防護中心「進行感染控制審核，以評核不同醫護環境的感染控制措施」屬於 3R 策略中的哪一項？", "o": ["實時監測", "迅速介入", "適時通報風險", "以上皆不是"], "a": 1, "e": "感染控制審核屬「迅速介入」（Rapid intervention）。", "f": true}, {"id": 26, "bk": 6, "q": "《渥太華健康推廣約章》於哪一年由哪一個組織發表？", "o": ["1986 年，世界衞生組織", "1986 年，國際健康促進與教育聯盟", "1996 年，世界衞生組織", "1996 年，德國柏林查理特醫學院"], "a": 0, "e": "《渥太華健康推廣約章》於 1986 年由世界衞生組織發表。", "f": true}, {"id": 27, "bk": 10, "q": "以下哪一項不是醫療系統的目的？", "o": ["提升健康水平", "減少健康不平等", "確保支付公平性", "增加私營醫療機構的盈利"], "a": 3, "e": "醫療系統四個目的：提升健康水平、減少健康不平等、更適切回應市民期望、確保支付公平性。", "f": false}, {"id": 28, "bk": 10, "q": "「經濟能力較高的人應負擔較多費用」是指", "o": ["水平公平", "垂直公平", "風險集散", "逆向選擇"], "a": 1, "e": "垂直公平：經濟能力較高的人應負擔較多費用；水平公平：相同經濟能力的人負擔相等費用。", "f": false}, {"id": 29, "bk": 10, "q": "「合理的輪候時間」屬於醫療系統哪一個目的的內容？", "o": ["提升健康水平", "減少健康不平等", "更適切回應市民期望", "確保支付公平性"], "a": 2, "e": "屬「更適切回應市民期望」中「以服務對象為本」的內容。", "f": false}, {"id": 30, "bk": 10, "q": "全民健康覆蓋中，「獲取醫療服務而不會陷於經濟困境」是指", "o": ["人口覆蓋", "服務覆蓋", "財政覆蓋", "地區覆蓋"], "a": 2, "e": "全民健康覆蓋包括人口覆蓋、服務覆蓋及財政覆蓋。", "f": false}, {"id": 31, "bk": 10, "q": "病人與醫生的第一個接觸點屬於", "o": ["基礎醫療護理", "第二層醫療護理", "第三層醫療護理", "第一階段預防"], "a": 0, "e": "基礎醫療護理是病人與醫生的第一個接觸點；注意勿與三層預防混淆。", "f": true}, {"id": 32, "bk": 10, "q": "以下哪一項屬於第二層醫療護理？", "o": ["普通科門診", "專科門診", "腦部放射性手術", "健康推廣及教育"], "a": 1, "e": "第二層：專科醫療護理，如日間手術、急症服務、專科門診。", "f": false}, {"id": 33, "bk": 10, "q": "一項手術需要除麻醉科以外兩個專科或以上的醫生處理，屬於", "o": ["基礎醫療護理", "第二層醫療護理", "第三層醫療護理", "第三階段預防"], "a": 2, "e": "「高度複雜」的手術屬第三層醫療護理。", "f": true}, {"id": 34, "bk": 10, "q": "「人口老化縮減勞動市場人口，可用作醫療融資的稅收因而減少」屬於哪一項醫療改革誘因？", "o": ["人口結構轉變", "經濟狀況", "社會文化價值", "國際組織的介入"], "a": 0, "e": "屬人口結構轉變。", "f": true}, {"id": 35, "bk": 10, "q": "世界銀行向低收入國家提供醫療融資支援，屬於哪一項醫療改革誘因？", "o": ["人口結構轉變", "經濟狀況", "社會文化價值", "國際組織的介入"], "a": 3, "e": "屬國際組織的介入，能增加全民健康覆蓋。", "f": true}, {"id": 36, "bk": 10, "q": "以下哪一項醫療融資計劃的資金主要來自稅收？", "o": ["政府計劃", "自付支出", "醫療儲蓄戶口", "自願醫療保險"], "a": 0, "e": "政府計劃的資金來源為財政預算的收入，主要是稅收。", "f": false}, {"id": 37, "bk": 10, "q": "「年輕時儲蓄有助日後分攤大額醫療支出，達致跨期醫療開支平滑化」是哪一項醫療融資計劃的優點？", "o": ["政府計劃", "社會醫療保險", "醫療儲蓄戶口", "強制私人醫療保險"], "a": 2, "e": "此為醫療儲蓄戶口的優點。", "f": false}, {"id": 38, "bk": 10, "q": "以下哪一項是醫療儲蓄戶口的缺點？", "o": ["醫療撥款易受經濟、人口及政治因素影響", "未能達致人與人之間的風險集散", "保費若無政府資助，低收入人士會被排除", "保險公司傾向拒保高風險人士"], "a": 1, "e": "醫療儲蓄戶口只供個人使用，與保險相比未能達致人與人之間的風險集散。", "f": false}, {"id": 39, "bk": 10, "q": "以下哪一項醫療融資計劃最可能令使用者因醫療費用及交通成本而陷入貧困？", "o": ["政府計劃", "自付支出", "社會醫療保險", "強制私人醫療保險"], "a": 1, "e": "自付支出在使用服務時直接支付，未受任何保障。", "f": false}, {"id": 40, "bk": 10, "q": "以下哪一項醫療融資計劃的保費金額「與受保人的風險無關」？", "o": ["社會醫療保險", "自願醫療保險", "自付支出", "醫療儲蓄戶口"], "a": 0, "e": "社會醫療保險的保費與受保人的風險無關；自願醫療保險的保費一般與風險相關。", "f": false}, {"id": 41, "bk": 10, "q": "以下哪一項不是社會醫療保險的缺點？", "o": ["低收入人士若無政府資助可能被排除在保障之外", "受保人可能過度接受醫生建議，增加不必要醫療成本", "薪資供款增加商業經營成本", "屬強制參與，較能減少逆向選擇"], "a": 3, "e": "「強制參與，較能減少逆向選擇」是社會醫療保險的優點。", "f": false}, {"id": 42, "bk": 10, "q": "「只有高風險人士傾向購買保險，令保險池的整體風險上升」稱為", "o": ["風險集散", "逆向選擇", "垂直公平", "醫療通脹"], "a": 1, "e": "此為逆向選擇（adverse selection）的定義。", "f": false}, {"id": 43, "bk": 10, "q": "保險公司出於利潤最大化，傾向接納低風險人士投保，是哪一項醫療融資計劃的缺點？", "o": ["政府計劃", "社會醫療保險", "醫療儲蓄戶口", "自願醫療保險"], "a": 3, "e": "自願醫療保險中，高風險人士可能被拒保或需付更高保費。", "f": false}, {"id": 44, "bk": 10, "q": "以下哪一項配對正確？", "o": ["美國——福利國家模式", "英國——市場主導模式", "香港——混合模式", "澳洲——市場主導模式"], "a": 2, "e": "美國：市場主導；英國：福利國家；澳洲、香港：混合模式。", "f": true}, {"id": 45, "bk": 10, "q": "「不論病人支付能力如何，一律按臨床需要為全體國民提供全面的醫療服務」是哪一種醫療融資模式的目標？", "o": ["市場主導模式", "福利國家模式", "混合模式", "以上皆不是"], "a": 1, "e": "此為福利國家模式（如英國）的目標。", "f": true}, {"id": 46, "bk": 10, "q": "在香港，個人及保險在公立醫院服務所支付的費用約佔實際成本的", "o": ["3%", "15%", "30%", "85%"], "a": 0, "e": "約 3%；有財政困難的病人可透過醫療安全網獲得協助。", "f": true}, {"id": 47, "bk": 10, "q": "以下哪一項公私營協作例子旨在縮短白內障手術的輪候時間？", "o": ["醫療券", "耀眼行動", "共同護理服務", "大腸癌篩查計劃"], "a": 1, "e": "耀眼行動：公私營合作提供白內障手術服務。", "f": false}, {"id": 48, "bk": 10, "q": "以下哪一項屬於私營界別的角色？", "o": ["為社會處境較差者提供安全網", "規管及監察私營醫療護理服務", "資助健康教育等需求不足的服務", "提供單人房、更先進醫療器材等更優質設施"], "a": 3, "e": "提供更優質設施屬私營界別的角色，其餘屬公營界別。", "f": false}, {"id": 49, "bk": 10, "q": "以下哪一項屬於公私營協作的「危機」？", "o": ["減少公營醫療服務的負擔及輪候時間", "私營界別提供更多選擇的服務", "私營機構為爭取利潤而縮減人手，削弱服務質素", "收入較高人士可使用私營服務"], "a": 2, "e": "危機包括私營機構縮減資源、政府監管不力、協作缺乏協調。", "f": false}, {"id": 50, "bk": 10, "q": "醫療服務質素評核準則中，「服務能否在合理時間內完成」是指", "o": ["成效", "效率", "可達性", "成本效益"], "a": 1, "e": "效率：服務能否在合理時間內完成。", "f": false}], "fill": [{"id": 1, "bk": 6, "s": ["傳染病能否發生，取決於", null, "、", null, "、環境及傳播途徑三者的互動關係。"], "b": [["宿主"], ["病原體"]], "any": true}, {"id": 2, "bk": 6, "s": ["愛滋病的學名為", null, "，由", null, "引起。"], "b": [["後天免疫力缺乏症", "後天免疫缺乏症", "AIDS", "後天免疫力缺乏症AIDS"], ["人類免疫缺乏病毒（HIV）", "人類免疫缺乏病毒", "HIV", "人類免疫缺乏病毒HIV"]], "any": false}, {"id": 3, "bk": 6, "s": ["病原體侵入人體後能引起疾病的能力，稱為", null, "。"], "b": [["致病力"]], "any": false}, {"id": 4, "bk": 6, "s": ["免疫系統的三重防禦包括生理屏障、", null, "及", null, "。"], "b": [["炎性反應", "發炎反應", "炎症反應"], ["免疫反應"]], "any": true}, {"id": 5, "bk": 6, "s": ["疫苗中的病毒抗原會刺激部分白血球變成", null, "；當該病毒再次進入身體，更多", null, "會在短時間內產生，以消滅該病毒。"], "b": [["記憶細胞", "記憶B細胞"], ["抗體"]], "any": false}, {"id": 6, "bk": 6, "s": ["首次接種疫苗後出現", null, "反應，抗體上升幅度較小；再次接觸病原體後出現", null, "反應，抗體數量急升且維持較久。"], "b": [["原發", "原發反應", "初次"], ["續發", "續發反應", "二次"]], "any": false}, {"id": 7, "bk": 6, "s": ["非傳染病的不可改變風險因素包括遺傳、", null, "及", null, "。"], "b": [["年齡"], ["性別"]], "any": true}, {"id": 8, "bk": 6, "s": [null, "預防旨在讓已患病的人得到適當的康復，盡量減少造成", null, "和併發症的可能。"], "b": [["第三階段", "第三"], ["殘障", "殘疾"]], "any": false}, {"id": 9, "bk": 6, "s": ["衞生防護中心的 3R 傳染病預防與監控策略包括實時監測、", null, "及", null, "。"], "b": [["迅速介入"], ["適時通報風險"]], "any": true}, {"id": 10, "bk": 6, "s": ["《渥太華健康推廣約章》於", null, "年由", null, "發表。"], "b": [["1986", "1986年"], ["世界衞生組織", "世衞", "WHO", "世界衞生組織WHO"]], "any": false}, {"id": 11, "bk": 10, "s": [null, "公平指相同經濟能力的人應負擔相等費用；", null, "公平指經濟能力較高的人應負擔較多費用。"], "b": [["水平"], ["垂直"]], "any": false}, {"id": 12, "bk": 10, "s": ["全民健康覆蓋包括人口覆蓋、", null, "覆蓋及", null, "覆蓋。"], "b": [["服務"], ["財政"]], "any": true}, {"id": 13, "bk": 10, "s": [null, "是病人與醫生的第一個接觸點，例子包括普通科門診。"], "b": [["基礎醫療護理", "基礎醫療", "基層醫療", "基層醫療護理"]], "any": false}, {"id": 14, "bk": 10, "s": ["醫療融資是指籌集、累積、動用和", null, "資金，以支付醫療系統成本，滿足醫療系統內人們的健康需要。"], "b": [["分配"]], "any": false}, {"id": 15, "bk": 10, "s": ["政府計劃的資金來源為財政預算的收入，主要是", null, "。"], "b": [["稅收", "稅款", "稅"]], "any": false}, {"id": 16, "bk": 10, "s": ["醫療儲蓄戶口讓人年輕時儲蓄，有助日後分攤大額醫療支出，達致", null, "。"], "b": [["跨期醫療開支平滑化", "跨期平滑化", "跨期醫療開支平滑", "開支平滑化"]], "any": false}, {"id": 17, "bk": 10, "s": ["只有高風險人士傾向購買保險，令保險池的整體風險上升，稱為", null, "。"], "b": [["逆向選擇", "逆選擇"]], "any": false}, {"id": 18, "bk": 10, "s": ["美國屬", null, "模式；英國屬", null, "模式。"], "b": [["市場主導", "市場主導模式"], ["福利國家", "福利國家模式"]], "any": false}, {"id": 19, "bk": 10, "s": ["在香港，個人及保險在公立醫院服務所支付的費用僅佔實際成本的", null, "，有財政困難的病人可透過", null, "獲得協助。"], "b": [["3%", "3", "百分之三", "3％"], ["醫療安全網"]], "any": false}, {"id": 20, "bk": 10, "s": ["醫療服務質素評核準則中，", null, "指服務時間及地點是否方便使用者；", null, "指資源是否有效地被運用。"], "b": [["可達性"], ["成本效益"]], "any": false}]};
+const LET = "ABCD";
+const $ = id => document.getElementById(id);
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const MODES = {
+  rand20: "隨機 20 題", all: "全題庫測驗", mc: "選擇題 50 題", fill: "填充題 20 題",
+  bk6: "主題冊6　健康的社區", bk10: "主題冊10　健康護理制度", redo: "重做錯題"
+};
+
+let S = null; // state
+
+function norm(s){
+  return String(s||"")
+    .replace(/[！-～]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0))
+    .replace(/衛/g,"衞").replace(/税/g,"稅").replace(/[\s　()（）「」『』、，,。.．:：;；]/g,"").toLowerCase();
+}
+
+function buildItems(mode, list){
+  const mc = BANK.mc.map(q => ({t:"mc", q})), fl = BANK.fill.map(q => ({t:"fill", q}));
+  if (list) return shuffle(list);
+  switch(mode){
+    case "rand20": return shuffle(shuffle(mc).slice(0,14).concat(shuffle(fl).slice(0,6)));
+    case "all": return shuffle(mc.concat(fl));
+    case "mc": return shuffle(mc);
+    case "fill": return shuffle(fl);
+    case "bk6": return shuffle(mc.concat(fl).filter(x => x.q.bk === 6));
+    case "bk10": return shuffle(mc.concat(fl).filter(x => x.q.bk === 10));
+  }
+}
+
+function start(mode, list){
+  const items = buildItems(mode, list).map(it => {
+    if (it.t === "mc"){
+      const order = it.q.f ? [0,1,2,3] : shuffle([0,1,2,3]);
+      return {...it, order};
+    }
+    return it;
+  });
+  S = {mode, items, i:0, pts:0, max:items.reduce((s,it)=>s+(it.t==="mc"?1:it.q.b.length),0),
+       mcOk:0, mcN:0, flOk:0, flN:0, log:[], t0:Date.now(), answered:false};
+  $("menu").hidden = true; $("result").hidden = true; $("quiz").hidden = false;
+  render(); window.scrollTo(0,0);
+}
+
+function render(){
+  const it = S.items[S.i];
+  S.answered = false;
+  $("qno").textContent = `第 ${S.i+1} 題 / ${S.items.length}`;
+  $("qtype").textContent = it.t === "mc" ? "選擇題" : "填充題";
+  $("qtype").className = "chip" + (it.t === "fill" ? " fill" : "");
+  $("qbk").textContent = "主題冊" + it.q.bk;
+  $("qscore").textContent = `得分 ${S.pts}`;
+  $("progbar").style.width = (S.i / S.items.length * 100) + "%";
+  $("qfb").innerHTML = ""; $("next").hidden = true;
+  const body = $("qbody"); body.innerHTML = "";
+  if (it.t === "mc"){
+    $("check").hidden = true;
+    const qt = document.createElement("div"); qt.className = "qtext"; qt.textContent = it.q.q; body.appendChild(qt);
+    const box = document.createElement("div"); box.className = "opts";
+    it.order.forEach((oi, pos) => {
+      const b = document.createElement("button"); b.className = "opt"; b.id = "opt"+pos;
+      b.innerHTML = `<span class="L">${LET[pos]}</span><span></span>`;
+      b.lastChild.textContent = it.q.o[oi];
+      b.onclick = () => answerMC(pos);
+      box.appendChild(b);
+    });
+    body.appendChild(box);
+  } else {
+    $("check").hidden = false; $("check").disabled = false;
+    const p = document.createElement("div"); p.className = "sent"; let k = 0;
+    it.q.s.forEach(seg => {
+      if (seg === null){
+        const inp = document.createElement("input"); inp.className = "blank"; inp.id = "b"+k; inp.autocomplete = "off";
+        inp.setAttribute("aria-label", "第 "+(k+1)+" 個空格");
+        inp.addEventListener("keydown", e => { if (e.key === "Enter"){ e.preventDefault(); const nx = $("b"+(+inp.id.slice(1)+1)); nx ? nx.focus() : answerFill(); }});
+        p.appendChild(inp); k++;
+      } else p.appendChild(document.createTextNode(seg));
+    });
+    body.appendChild(p);
+    const h = document.createElement("div"); h.className = "hint"; h.textContent = "提示：請用筆記入面嘅準確用語作答，按 Enter 跳去下一格。"; body.appendChild(h);
+    setTimeout(()=>{ const f = $("b0"); f && f.focus({preventScroll:true}); }, 50);
+  }
+}
+
+function feedback(ok, title, text){
+  const d = document.createElement("div"); d.className = "fb " + (ok ? "ok" : "no");
+  const b = document.createElement("b"); b.textContent = title; d.appendChild(b);
+  if (text){ const s = document.createElement("span"); s.textContent = text; d.appendChild(s); }
+  $("qfb").appendChild(d);
+}
+
+function answerMC(pos){
+  if (S.answered) return; S.answered = true;
+  const it = S.items[S.i], rightPos = it.order.indexOf(it.q.a), ok = pos === rightPos;
+  it.order.forEach((_,p) => { const b = $("opt"+p); b.disabled = true; if (p === rightPos) b.classList.add("right"); else if (p === pos) b.classList.add("wrong"); });
+  S.mcN++; if (ok){ S.mcOk++; S.pts++; }
+  S.log.push({it, ok, your: LET[pos] + ". " + it.q.o[it.order[pos]], right: LET[rightPos] + ". " + it.q.o[it.q.a]});
+  feedback(ok, ok ? "答對了！" : `答錯了，正確答案是 ${LET[rightPos]}。`, it.q.e);
+  done();
+}
+
+function answerFill(){
+  if (S.answered) return; S.answered = true;
+  const it = S.items[S.i], n = it.q.b.length;
+  const vals = [...Array(n)].map((_,k) => $("b"+k).value.trim());
+  const accept = it.q.b.map(al => al.map(norm));
+  let res = Array(n).fill(false);
+  if (it.q.any){
+    const used = Array(n).fill(false);
+    vals.forEach((v,k) => { const j = accept.findIndex((al,jj) => !used[jj] && al.includes(norm(v))); if (j>=0 && norm(v)){ used[j] = true; res[k] = true; }});
+  } else res = vals.map((v,k) => !!norm(v) && accept[k].includes(norm(v)));
+  const got = res.filter(Boolean).length;
+  res.forEach((ok,k) => {
+    const inp = $("b"+k); inp.readOnly = true; inp.classList.add(ok ? "ok" : "no");
+    if (!inp.value.trim()){ inp.value = "（空白）"; }
+    if (!ok){
+      // show the expected answer: in any-order questions, show whichever canonical answer wasn't matched
+      let ans = it.q.b[k][0];
+      if (it.q.any){
+        const matched = new Set(); vals.forEach((v,kk)=>{ if(res[kk]){ const j = accept.findIndex(al=>al.includes(norm(v))); matched.add(j);} });
+        const left = it.q.b.map((al,j)=>j).filter(j=>!matched.has(j));
+        const wrongIdx = res.map((r,kk)=>r?null:kk).filter(x=>x!==null).indexOf(k);
+        ans = it.q.b[left[wrongIdx] ?? k][0];
+      }
+      const f = document.createElement("span"); f.className = "fix"; f.textContent = ans; inp.after(f);
+    }
+  });
+  S.flN += n; S.flOk += got; S.pts += got;
+  const full = it.q.s.map(seg => seg); let kk = 0;
+  const answerText = it.q.s.map(seg => seg === null ? "【" + it.q.b[kk++][0] + "】" : seg).join("");
+  S.log.push({it, ok: got === n, part: got, your: vals.map(v => v || "（空白）").join("／"), right: it.q.b.map(b=>b[0]).join("／"), full: answerText});
+  feedback(got === n, got === n ? `全對！（${got}/${n}）` : `答對 ${got}/${n} 個空格`, got === n ? "" : "正確答案：" + it.q.b.map(b=>b[0]).join("、"));
+  $("check").hidden = true;
+  done();
+}
+
+function done(){
+  $("qscore").textContent = `得分 ${S.pts}`;
+  $("next").hidden = false;
+  $("next").textContent = S.i === S.items.length - 1 ? "查看成績 ➔" : "下一題 ➔";
+  $("next").focus({preventScroll:true});
+}
+
+function fmtTime(d){
+  const p = n => String(n).padStart(2,"0");
+  return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}　${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
+}
+
+function grade(pc){ return pc>=90?"優異 5**":pc>=80?"優良 5":pc>=70?"良好 4":pc>=60?"合格 3":pc>=50?"仍需努力 2":"加油溫習 1"; }
+
+function showResult(){
+  $("quiz").hidden = true; $("result").hidden = false; window.scrollTo(0,0);
+  const pc = S.max ? Math.round(S.pts / S.max * 100) : 0;
+  $("r-mode").textContent = MODES[S.mode] + "　·　" + S.items.length + " 題";
+  $("r-score").innerHTML = `${S.pts}<small> / ${S.max} 分</small>`;
+  $("r-grade").textContent = grade(pc);
+  $("ringv").setAttribute("stroke-dasharray", `${(pc/100*263.9).toFixed(1)} 264`);
+  $("ringt").textContent = pc + "%";
+  $("r-mc").textContent = S.mcN ? `${S.mcOk}/${S.mcN}` : "—";
+  $("r-fill").textContent = S.flN ? `${S.flOk}/${S.flN}` : "—";
+  const sec = Math.round((Date.now() - S.t0)/1000);
+  $("r-time").textContent = `${Math.floor(sec/60)}:${String(sec%60).padStart(2,"0")}`;
+  $("f-time").value = fmtTime(new Date());
+  try { const sv = JSON.parse(localStorage.getItem("hmsc610-student")||"{}"); ["name","class","no"].forEach(k=>{ if(sv[k] && !$("f-"+k).value) $("f-"+k).value = sv[k]; }); } catch(e){}
+  const wrong = S.log.map((l,i)=>({l,i})).filter(x=>!x.l.ok);
+  $("r-wrongs").innerHTML = wrong.length
+    ? `<b>需溫習（${wrong.length} 題）：</b>` + wrong.map(x => `第 ${x.i+1} 題`).join("、")
+    : `<b>全部答對，做得好！</b>`;
+  $("redo").hidden = !wrong.length;
+  const rv = $("review"); rv.innerHTML = "";
+  const h = document.createElement("h3"); h.textContent = wrong.length ? "錯題檢討" : "錯題檢討：冇錯題"; rv.appendChild(h);
+  wrong.forEach(({l,i}) => {
+    const d = document.createElement("div"); d.className = "ri";
+    const add = (cls, txt) => { const e = document.createElement("div"); e.className = cls; e.textContent = txt; d.appendChild(e); };
+    if (l.it.t === "mc"){
+      add("rq", `第 ${i+1} 題（選擇題・主題冊${l.it.q.bk}）${l.it.q.q.replace(/\n/g," ")}`);
+      add("ya", "你的答案：" + l.your);
+      add("ca", "正確答案：" + l.right);
+      add("ex", l.it.q.e);
+    } else {
+      add("rq", `第 ${i+1} 題（填充題・主題冊${l.it.q.bk}）答對 ${l.part}/${l.it.q.b.length} 格`);
+      add("ya", "你的答案：" + l.your);
+      add("ca", l.full);
+    }
+    rv.appendChild(d);
+  });
+}
+
+["name","class","no"].forEach(k => $("f-"+k).addEventListener("input", () => {
+  try { const sv = JSON.parse(localStorage.getItem("hmsc610-student")||"{}"); sv[k] = $("f-"+k).value; localStorage.setItem("hmsc610-student", JSON.stringify(sv)); } catch(e){}
+}));
+
+document.querySelectorAll(".mode").forEach(b => b.onclick = () => start(b.dataset.mode));
+$("check").onclick = answerFill;
+$("next").onclick = () => { if (S.i < S.items.length - 1){ S.i++; render(); } else showResult(); };
+const toMenu = () => { $("quiz").hidden = true; $("result").hidden = true; $("menu").hidden = false; window.scrollTo(0,0); };
+$("quit").onclick = toMenu; $("home").onclick = toMenu;
+$("again").onclick = () => start(S.mode === "redo" ? "rand20" : S.mode);
+$("redo").onclick = () => { const w = S.log.filter(l=>!l.ok).map(l=>({t:l.it.t, q:l.it.q})); start("redo", w); };
+</script>
