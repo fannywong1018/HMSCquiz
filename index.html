@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>健社科 DSE 題目溫習</title>
+<meta name="claude:search" content="一個香港中學健康管理與社會關懷科（HMSC）DSE 溫習用的網上題庫。學生可選擇隨機 20 題、全題庫測驗或按主題冊練習，逐題作答後即時看到對錯及解說，最後顯示分數並可重做錯題。版面淺色、手機友善，類似網上選擇題測驗或 Kahoot 式溫習工具。">
+<style>
+/* VOICE: 清楚、可靠的學校溫習工具，學生一打開就做題
+   IDEA: 一張可以翻的溫習卡——題目卡＋即時批改
+   PICTURE: 題目卡本身就是主角，佔滿首屏
+   COLOUR/TYPE: 白底、深藍 #1F4E79、青綠 #2A9D8F、對錯用綠紅；Noto Sans TC
+   LAYOUT: 單欄，最闊 720px，手機優先 */
+:root{color-scheme:light dark;--bg:light-dark(#f4f7fb,#0f1722);--card:light-dark(#ffffff,#172233);--ink:light-dark(#14212f,#e8eef6);--mute:light-dark(#5b6b7c,#9fb0c3);--navy:light-dark(#1F4E79,#7fb3e6);--teal:light-dark(#2A9D8F,#4fc3b3);--line:light-dark(#d9e2ec,#2a3a50);--ok:light-dark(#1e8e4e,#4cc382);--okbg:light-dark(#e6f6ec,#123524);--bad:light-dark(#c0392b,#ff7a6b);--badbg:light-dark(#fdecea,#3a1a17)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap">
+</head>
+<body>
+<style>
+.wrap{max-width:720px;margin:0 auto;padding:clamp(16px,4vw,32px) 16px 48px}
+.head{background:var(--navy);color:#fff;border-radius:22px 22px 0 0;padding:22px 20px 18px;text-align:center}
+:root[data-theme=dark] .head,.head{color:light-dark(#fff,#0f1722)}
+.head h1{margin:0;font-size:clamp(26px,6vw,36px);line-height:1.1;font-weight:900;letter-spacing:.04em}
+.head p{margin:6px 0 0;font-size:15px;opacity:.9}
+.card{background:var(--card);border-radius:0 0 22px 22px;padding:clamp(20px,4vw,32px);box-shadow:0 10px 30px rgba(20,40,70,.12);min-height:420px}
+</style>
+<div class="wrap">
+  <header class="head">
+    <h1>健社科 DSE 題目溫習</h1>
+    <p>健康管理與社會關懷科　知識問答與溫習測試</p>
+  </header>
+  <main class="card" id="app">
+    <p style="text-align:center;color:var(--mute);margin-top:120px">載入中……</p>
+  </main>
+</div>
+
+<style>
+.title{font-size:24px;font-weight:900;text-align:center;margin:8px 0 22px}
+.mode{display:block;width:100%;border:0;border-radius:18px;padding:18px 16px;margin:0 0 14px;color:#fff;font-size:20px;font-weight:700;box-shadow:0 4px 12px rgba(0,0,0,.12);transition:transform .15s}
+.mode:hover{transform:translateY(-2px)}
+.mode small{display:block;font-size:14px;font-weight:400;opacity:.92;margin-top:2px}
+.m1{background:#3f9e5f}.m2{background:#3d7fb8}.m3{background:#8a5cb5}
+.note{font-size:14px;color:var(--mute);text-align:center;margin:18px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 18px}
+.chip{border:2px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:10px 14px;font-size:15px;min-height:44px;text-align:left}
+.chip b{color:var(--navy)}
+.chip span{color:var(--mute);font-size:13px;margin-left:6px}
+.back{border:0;background:none;color:var(--navy);font-size:15px;padding:8px 0;min-height:44px}
+.bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin:4px 0 14px}
+.bar i{display:block;height:100%;background:var(--teal);transition:width .3s}
+.meta{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--mute);flex-wrap:wrap}
+.tag{display:inline-block;background:light-dark(#e8f2f9,#1e3248);color:var(--navy);border-radius:8px;padding:2px 10px;font-size:14px;font-weight:700}
+.q{font-size:clamp(19px,4.6vw,22px);font-weight:700;line-height:1.5;margin:14px 0 18px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:14px;margin:0 0 10px;min-height:56px;font-size:17px}
+.opt:hover:not(:disabled){border-color:var(--teal)}
+.opt .k{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--line);font-weight:700;font-size:15px}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.ok .k{background:var(--ok);color:#fff}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}.opt.bad .k{background:var(--bad);color:#fff}
+.opt:disabled{cursor:default}
+.fb{border-radius:14px;padding:14px 16px;margin:6px 0 16px;font-size:16px}
+.fb.ok{background:var(--okbg);border-left:6px solid var(--ok)}
+.fb.bad{background:var(--badbg);border-left:6px solid var(--bad)}
+.fb b{display:block;margin-bottom:2px}
+.next{display:block;width:100%;border:0;border-radius:14px;background:var(--navy);color:light-dark(#fff,#0f1722);font-size:18px;font-weight:700;padding:14px;min-height:52px}
+.score{text-align:center;margin:10px 0 18px}
+.score .big{font-size:clamp(48px,14vw,72px);font-weight:900;color:var(--navy);line-height:1}
+.score .pct{font-size:18px;color:var(--mute);margin-top:6px}
+.score .msg{font-size:18px;font-weight:700;margin-top:10px}
+.wrong{list-style:none;padding:0;margin:0 0 18px}
+.wrong li{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;font-size:15px}
+.wrong .wq{font-weight:700;margin-bottom:4px}
+.wrong .wa{color:var(--ok)}.wrong .wy{color:var(--bad)}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.sec{font-size:18px;font-weight:900;margin:22px 0 10px;color:var(--navy)}
+</style>
+
+<script>
+{
+const UNITS={"1":"人生階段的需要和發展","2":"健康和幸福","3":"健康體魄","4":"精神健康","5":"人際關係","6":"健康的社區","7":"關愛的社區","8":"生態與健康","9":"建設健康城市","10":"健康護理制度","11":"社會福利制度","12":"醫護與社福界專業","13":"健康和社會關懷政策","14":"關懷社會行動","15A":"人口老化","15B":"歧視","15C":"家庭暴力","15D":"成癮","15E":"貧窮"};
+// [主題冊, 題目, [正確答案, 錯誤1, 錯誤2, 錯誤3], 解說]
+const BANK=[
+["1","4歲的晴晴用手掩住自己雙眼，便以為別人也看不見她。按皮亞傑理論，她處於哪一期？",["前運思期","感覺動作期","具體運思期","形式運思期"],"以為別人看到的和自己一樣＝自我中心，屬前運思期（2–7歲）。"],
+["1","艾力克森理論中，青少年期面對的心理社會危機是？",["自我認同 對 角色混淆","勤勉 對 自卑","親密 對 疏離","進取 對 罪疚"],"12–18歲：自我認同 對 角色混淆。"],
+["1","小明說：「我不亂拋垃圾，是因為怕被罰款。」這屬柯爾伯格哪一階段？",["避罰服從取向","相對功利取向","尋求認可取向","遵守法規取向"],"為免受罰而服從＝前慣例期階段 1。"],
+["1","小芬幫老師搬書，是因為想得到老師稱讚，做個「好學生」。這屬柯爾伯格哪一階段？",["尋求認可取向","避罰服從取向","相對功利取向","社會法制取向"],"做「好孩子」以得到他人讚賞＝慣例期階段 3。"],
+["1","嬰兒在照顧者在場時主動探索，分離時不安，照顧者回來後主動親近並很快被安撫。這屬哪類依附？",["安全依附型","抗拒依附型","迴避依附型","混亂依附型"],"照顧者能迅速正確回應需要，嬰兒形成安全依附。"],
+["1","馬斯洛需求層次理論中，最高層次的需求是？",["自我實現","自尊","愛與歸屬","安全"],"由下而上：生理 → 安全 → 愛與歸屬 → 自尊 → 自我實現。"],
+["1","面對親人離世，悲傷五階段的第一個階段是？",["否認","憤怒","討價還價","接受"],"否認 → 憤怒 → 討價還價 → 抑鬱 → 接受。"],
+["1","3至6歲兒童在艾力克森理論中面對的危機是？",["進取 對 罪疚","信任 對 不信任","自主 對 羞怯懷疑","勤勉 對 自卑"],"學前兒童喜歡主動嘗試，受過多責備會產生罪疚感。"],
+["2","世衞（1947年）的健康定義包括哪三方面？",["生理、心理、社交","生理、心智、靈性","生理、情緒、經濟","心理、社交、環境"],"健康是生理、心理及社交三方面達至良好適應的狀態，而不僅指沒有疾病。"],
+["2","「有能力記憶、推理、分析及作合理決定」是哪一健康層面的定義？",["心智健康","情緒健康","社交健康","生理健康"],"心智健康＝認知能力；情緒健康＝分辨、表達及應付情緒。"],
+["2","「居住環境擠迫，增加傳染病傳播的風險」屬哪類影響健康的因素？",["社會生物因素","心理生物因素","全球環境因素","個人消費模式"],"社會環境與生理的交互作用＝社會生物因素。"],
+["2","「長期壓力削弱免疫力」屬哪類影響健康的因素？",["心理生物因素","社會生物因素","社經環境因素","生態因素"],"心理狀態與生理的交互作用＝心理生物因素。"],
+["3","按亞洲成年人標準，身體質量指數達多少或以上屬「肥胖」？",["25","23","27","30"],"18.5–22.9 正常；23–24.9 超重；25 或以上肥胖。"],
+["3","以下哪一種維生素屬水溶性？",["維生素C","維生素A","維生素D","維生素K"],"脂溶性維生素是 A、D、E、K；B、C 是水溶性。"],
+["3","缺乏維生素D可能引致哪種疾病？",["佝僂病","夜盲症","壞血病","甲狀腺腫大"],"缺 A 夜盲症；缺 C 壞血病；缺碘甲狀腺腫大。"],
+["3","游泳、緩步跑等帶氧運動主要提升哪一項體適能？",["心肺耐力","肌力","柔韌度","肌耐力"],"心肺耐力：循環及呼吸系統把氧氣輸送到肌肉的能力。"],
+["3","成年人血壓達多少或以上屬高血壓（須多次量度確診）？",["140／90 毫米水銀柱","120／80 毫米水銀柱","130／70 毫米水銀柱","160／100 毫米水銀柱"],"正常為收縮壓低於 120 及舒張壓低於 80。"],
+["3","以下哪類脂肪有助降低「壞」膽固醇？",["不飽和脂肪","飽和脂肪","反式脂肪","動物脂肪"],"飽和及反式脂肪會提高低密度脂蛋白（壞膽固醇）。"],
+["4","A-B-C 理論中，決定情緒及行為後果的「B」是指？",["信念","引發事件","行為","支援"],"後果不是由事件直接引起，而是由人的信念決定。"],
+["4","抑鬱症的徵狀一般要持續多久？",["兩星期或以上","兩天或以上","一個月或以上","半年或以上"],"持續兩星期或以上情緒低落、失去興趣等。"],
+["4","精神病康復者擔心被貼上負面標籤，因而隱瞞病情。這反映哪種後果？",["標籤效應","去院舍化","從眾行為","社教化"],"負面標籤令患者延誤求助，增加復發風險。"],
+["4","「為已確診精神障礙的學生提供輔導及考試調適」屬哪一層預防？",["第三層","第一層","第二層","基層醫療"],"協助已患病者康復、減少復發＝第三層。"],
+["5","一對夫婦互相了解、承諾一起生活，但已不再感到激情。這屬史坦伯格哪類愛情？",["友伴的愛","浪漫的愛","愚昧的愛","空洞的愛"],"親密＋承諾，欠激情＝友伴的愛。"],
+["5","祖哈里窗中，「自己不知道、別人知道」的部分稱為？",["盲目的我","開放的我","隱藏的我","未知的我"],"主動尋求回饋可縮小盲目的我。"],
+["5","訂立清晰規則並給予解釋及溫暖（高要求、高回應）的管教方式是？",["權威開明型","威權專制型","寬大嬌寵型","疏忽冷漠型"],"權威開明型最有助子女全人發展。"],
+["5","阿強和鄰座同學每天見面，漸漸成為好友。這反映哪個人際吸引力因素？",["接近性","相似性","互補性","互惠性"],"接觸愈多愈易互相喜歡＝接近性。"],
+["5","衝突雙方各讓一步，達成雙方都可接受的方案。這屬哪種衝突管理方式？",["妥協","協作","遷就","迴避"],"協作是雙贏；妥協是各自讓步。"],
+["5","鄰居替行動不便的長者買餸，屬哪類社會支援？",["工具（實質）支援","情感支援","資訊支援","友誼／陪伴"],"提供實質協助＝工具支援。"],
+["6","甲型肝炎主要經哪一途徑傳播？",["食物或水傳播","血液及體液傳播","飛沫傳播","病媒傳播"],"甲肝經受污染食物或食水傳播；乙肝才經血液及體液。"],
+["6","為市民提供大腸癌篩查，屬哪一層疾病預防？",["第二層疾病預防","第一層疾病預防","第三層疾病預防","基層醫療護理"],"篩查目的是及早發現、及早治療＝第二層預防。"],
+["6","足癬（香港腳）由哪類病原體引起？",["真菌","細菌","病毒","寄生蟲"],"足癬、念珠菌症由真菌引起，經接觸傳播。"],
+["6","登革熱經哪一途徑傳播？",["病媒傳播","空氣傳播","接觸傳播","血液及體液傳播"],"登革熱經伊蚊傳播＝病媒傳播。"],
+["6","大部分人接種疫苗後，傳播鏈中斷，未能接種的人也受到保護。這稱為？",["群體免疫","被動免疫","炎性反應","繼發反應"],"群體免疫令病原體難以在人群中傳播。"],
+["6","接種疫苗為何可預防疾病？",["刺激身體產生抗體及記憶細胞","直接殺死體內所有病原體","令皮膚形成保護屏障","增加紅血球數量"],"同一病原體再入侵時，身體迅速產生大量抗體（繼發反應）。"],
+["7","由一對配偶與子女同住組成的家庭是？",["核心家庭","延伸家庭","主幹家庭","重組家庭"],"延伸家庭由兩個或以上核心家庭組成。"],
+["7","以下哪一項屬社區照顧服務？",["長者日間護理中心","護理安老院","護養院","中途宿舍"],"社區照顧讓長者留在熟悉社區生活；其餘屬住宿照顧。"],
+["7","「農村人口移向城市，生活方式趨向城市化」是哪一種社會變遷？",["都市化","工業化","全球化","人口老化"],"工業化是製造業取代農業成為主要經濟活動。"],
+["8","「既能滿足當代需要，又不損及後代滿足其需要」是哪個概念的定義？",["可持續發展","全球化","健康城市","積極樂頤年"],"聯合國 1987 年《我們的共同未來》提出。"],
+["8","全球暖化令蚊子的滋生範圍擴大，可能令哪類疾病增加？",["病媒傳播疾病","遺傳病","職業病","飲食失調"],"生態轉變 → 病媒擴散 → 登革熱、瘧疾等個案增加。"],
+["8","香港負責執行《噪音管制條例》的部門是？",["環境保護署","衞生署","食物環境衞生署","勞工處"],"空氣、水、噪音、化學廢物污染主要由環境保護署管制。"],
+["9","健康信念模式中，「擔心排隊太久而不去身體檢查」屬哪一部分？",["自覺障礙","自覺罹患性","自覺嚴重性","行動提示"],"行動的成本、時間、痛楚等＝自覺障礙。"],
+["9","行為轉變模式中，「已預約戒煙診所，下月開始戒煙」屬哪一期？",["準備期","意圖期","行動期","維持期"],"計劃短期內行動並作初步準備＝準備期。"],
+["9","健康信念模式中，「看見朋友患病而決定去檢查」屬哪一部分？",["行動提示","自覺利益","自覺障礙","人口因素"],"病徵、傳媒資訊、親友患病都是行動提示。"],
+["9","政府立法擴大禁煙區，屬《渥太華健康促進憲章》哪一行動綱領？",["建立健康的公共政策","創造支援的環境","發展個人技能","重整健康服務"],"以立法或政策推動健康＝建立健康的公共政策。"],
+["9","醫療服務由治療轉向預防及健康推廣（如地區康健中心），屬哪一行動綱領？",["重整健康服務","加強社區行動","建立健康的公共政策","發展個人技能"],"重整健康服務：服務重心轉向預防及健康促進。"],
+["9","在食物包裝加上營養標籤，讓市民作出健康選擇，屬哪類風險管理措施？",["賦予能力","預防措施","控制環境","復原"],"提供資訊讓人自行管理風險＝賦予能力。"],
+["9","行為轉變模式中，新行為持續六個月以上屬哪一期？",["維持期","行動期","準備期","意圖期"],"行動期少於六個月；維持期要防止故態復萌。"],
+["10","以下哪一項屬於第三層醫療護理？",["器官移植","家庭醫生","普通科門診","專科門診"],"第三層：高度複雜、昂貴、涉及多專科的住院護理。"],
+["10","香港的醫療融資模式屬於哪一種？",["混合模式","市場主導模式","福利國家模式","社會醫療保險模式"],"稅收支付的公營醫療作安全網，有能力者可用私營服務。"],
+["10","家庭醫生屬哪一層醫療護理？",["基層醫療護理","第二層醫療護理","第三層醫療護理","第三層疾病預防"],"基層醫療是病人與醫生的第一個接觸點。"],
+["10","長者醫療券計劃屬於以下哪一類措施？",["公私營協作","社會醫療保險","醫療儲蓄戶口","用者自付"],"政府資助長者使用私營基層醫療服務＝公私營協作。"],
+["10","自願醫療保險可能出現高風險人士被拒保的問題，這稱為？",["逆向選擇","風險集散","道德風險","垂直公平"],"保險公司會避免承保高風險人士。"],
+["11","以下哪一項屬社會津貼（毋須經濟審查）？",["高齡津貼","綜合社會保障援助計劃","長者生活津貼","在職家庭津貼"],"高齡津貼（70 歲或以上）毋須經濟審查；其餘均須審查。"],
+["11","強積金為何不屬社會保險？",["屬個人賬戶，沒有風險分擔","不用供款","須經濟審查","只適用於長者"],"強積金是強制性公積金，供款存入個人賬戶。"],
+["11","「福利是公民權利，政府為所有市民提供普及福利」是哪一種社會福利模式的看法？",["制度再分配模式","剩餘模式","工業成就表現模式","市場主導模式"],"剩餘模式視福利為慈善、援助，須經濟審查。"],
+["11","負責制定香港社會福利政策的是？",["勞工及福利局","社會福利署","非政府機構","醫務衞生局"],"勞福局制定政策；社署執行政策。"],
+["11","「錢跟人走」是哪一項安排的特點？",["服務券","整筆撥款","綜援","外判"],"資助跟長者走，長者可自選機構及服務組合。"],
+["12","負責香港醫生註冊及紀律處分的是？",["香港醫務委員會","香港醫學專科學院","醫院管理局","衞生署"],"醫學專科學院負責專科培訓，不負責註冊。"],
+["12","為長者改裝浴室加扶手，並訓練他自行沐浴，主要由哪類人員負責？",["職業治療師","物理治療師","言語治療師","營養師"],"職業治療的「職業」指日常生活活動。"],
+["12","病人有權清楚知道自己的病情及治療計劃，屬病人約章哪一項權利？",["知悉權","決定權","醫治權","申訴權"],"五項權利：醫治、知悉、決定、私隱、申訴。"],
+["12","按病情緩急分配資源，不讓熟人插隊，符合醫學倫理哪一原則？",["公正","行善","不傷害","尊重自主"],"醫學倫理四原則：尊重自主、行善、不傷害、公正。"],
+["12","以運動治療、電療等物理方法恢復患者身體機能的是？",["物理治療師","職業治療師","臨床心理學家","醫務社工"],"例如為中風患者提供步行訓練。"],
+["13","政府提高煙草稅以減少吸煙，屬哪類政策工具？",["經濟誘因（徵稅）","立法","教育／宣傳","能力建立"],"常考三類政策工具：稅・法・教。"],
+["13","評估政策時，「資源是否集中於最有需要的人」屬哪一準則？",["針對性","覆蓋範圍","可持續性","成本效益"],"覆蓋範圍看能否惠及大部分目標人口。"],
+["13","香港的醫療衞生政策由哪個政策局制定？",["醫務衞生局","勞工及福利局","衞生署","醫院管理局"],"衞生署及醫管局負責執行。"],
+["14","傳意者傳送訊息，接收者只接收、沒有回饋，屬哪種溝通模式？",["線性模式","循環模式","螺旋形模式","雙向模式"],"線性模式是單向，欠缺澄清訊息的機會。"],
+["14","在緊急情況下，指令清晰、由管理者直接決定的管理風格是？",["專制型","民主型","放任型","協作型"],"專制型很少詢問他人意見，適合緊急情況。"],
+["14","以下哪一項是有效溝通的技巧？",["使用「我」字訊息","假定對方明白","打斷對方說話","使用「你」字控訴"],"有效溝通：覆述、澄清、表達感受、用「我」字訊息。"],
+["15A","世界銀行退休保障「五支柱」模式中，香港沒有哪一支柱？",["第一支柱","零支柱","第二支柱","第三支柱"],"香港沒有政府管理的強制性公共供款制度。"],
+["15A","強積金強制性供款屬五支柱中的哪一支柱？",["第二支柱","零支柱","第一支柱","第四支柱"],"第二支柱：私人管理的強制性供款制度。"],
+["15A","香港安老政策的整體方針是？",["居家安老為本，院舍照顧為後援","院舍照顧為本，居家安老為後援","以家庭照顧取代政府服務","全面由私營機構提供服務"],"盡量讓長者在熟悉的社區安老。"],
+["15A","老年撫養比率上升代表甚麼？",["每名勞動人口需供養更多長者","出生率上升","長者人數減少","勞動人口增加"],"人口老化的核心後果之一。"],
+["15B","公司要求所有文職職員身高達170厘米（工作並不需要），令女性較難符合。這屬？",["間接歧視","直接歧視","騷擾","中傷"],"相同條件＋某群體較難符合＋缺乏合理理由＝間接歧視。"],
+["15B","「偏見」與「歧視」的分別是？",["偏見是看法或態度，歧視是付諸行動","偏見是行動，歧視是看法","兩者完全相同","偏見只針對殘疾人士"],"把偏見付諸行動，給予不公平對待＝歧視。"],
+["15B","香港負責處理歧視投訴的法定機構是？",["平等機會委員會","申訴專員公署","社會福利署","勞工處"],"平機會可用調停方式處理投訴。"],
+["15B","少數族裔既保持原有文化，又接受主流文化，屬哪種文化共融策略？",["共融（融合）","同化","隔離","邊緣化"],"放棄原有文化只接受主流＝同化。"],
+["15C","暴力循環中，施暴者道歉並承諾改善的階段是？",["蜜月期","壓力累積期","爆發期","維持期"],"若持續循環，蜜月期會愈來愈短。"],
+["15C","「侵吞財產」這種虐待形式主要針對哪一群體？",["長者","兒童","配偶","青少年"],"未經同意取用或轉移長者的財產。"],
+["15D","成癮者需要增加份量才能達到相同效果，這稱為？",["耐受性","渴求","戒斷症狀","從眾"],"成癮三特徵：渴求、戒斷症狀、耐受性。"],
+["15D","吸毒者多在家中吸毒，不易被察覺，這稱為？",["隱蔽吸毒","物質誤用","行為成癮","朋輩壓力"],"首次吸毒至被呈報往往相隔數年，難以及早介入。"],
+["15D","美沙酮治療計劃屬哪一層預防？",["第三層","第一層","第二層","基層醫療"],"戒毒治療及康復＝第三層。"],
+["15E","香港官方貧窮線以甚麼為標準？",["住戶收入低於入息中位數一半","收入低於最低工資","沒有自置物業","正在領取綜援"],"這屬相對貧窮的量度方法。"],
+["15E","堅尼系數為 0 代表甚麼？",["收入分佈絕對平等","收入分佈最不平均","沒有貧窮人口","全民失業"],"堅尼系數愈接近 1（或 100），貧富差距愈大。"],
+["15E","兒童發展基金屬哪類扶貧取向？",["資產為本","需要為本","收入均等化","社會保險"],"幫助貧窮人士建立資產及能力＝資產為本。"]
+];
+const app=document.getElementById('app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let S=null;
+
+function home(){
+  S=null;
+  app.innerHTML=`<div class="title" style="margin-top:40px">請選擇測驗模式</div>
+  <button class="mode m1" data-m="r">模式 1：隨機 20 題<small>從題庫隨機抽出 20 題</small></button>
+  <button class="mode m2" data-m="a">模式 2：全題庫測驗<small>共 ${BANK.length} 題，次序隨機</small></button>
+  <button class="mode m3" data-m="u">模式 3：按主題冊練習<small>揀一本主題冊專心溫</small></button>
+  <p class="note">每題作答後會即時顯示對錯及解說；完成後可重做錯題。</p>`;
+  app.querySelectorAll('.mode').forEach(b=>b.onclick=()=>{
+    const m=b.dataset.m;
+    if(m==='r')start(shuffle(BANK).slice(0,20),'隨機 20 題');
+    else if(m==='a')start(shuffle(BANK),'全題庫測驗');
+    else pickUnit();
+  });
+}
+function pickUnit(){
+  const keys=Object.keys(UNITS).filter(k=>BANK.some(q=>q[0]===k));
+  app.innerHTML=`<button class="back" id="bk">← 返回</button><div class="title">揀選主題冊</div>
+  <div class="chips">${keys.map(k=>`<button class="chip" data-k="${k}"><b>${k}</b> ${esc(UNITS[k])}<span>${BANK.filter(q=>q[0]===k).length} 題</span></button>`).join('')}</div>`;
+  document.getElementById('bk').onclick=home;
+  app.querySelectorAll('.chip').forEach(c=>c.onclick=()=>start(shuffle(BANK.filter(q=>q[0]===c.dataset.k)),'主題冊 '+c.dataset.k+' '+UNITS[c.dataset.k]));
+}
+function start(list,name){
+  S={list:list.map(q=>({u:q[0],q:q[1],ans:q[2][0],opts:shuffle(q[2]),ex:q[3]})),i:0,score:0,wrong:[],name};
+  show();
+}
+function show(){
+  const t=S.list[S.i],n=S.list.length;
+  app.innerHTML=`<div class="meta"><span>${esc(S.name)}</span><span>第 ${S.i+1} / ${n} 題　｜　得分 ${S.score}</span></div>
+  <div class="bar"><i style="width:${(S.i/n)*100}%"></i></div>
+  <span class="tag">主題冊 ${esc(t.u)}　${esc(UNITS[t.u]||'')}</span>
+  <div class="q">${esc(t.q)}</div>
+  <div id="opts">${t.opts.map((o,j)=>`<button class="opt" data-j="${j}"><span class="k">${'ABCD'[j]}</span><span>${esc(o)}</span></button>`).join('')}</div>
+  <div id="after"></div>`;
+  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(+b.dataset.j));
+  app.scrollIntoView({block:'start'});
+}
+function answer(j){
+  const t=S.list[S.i],pick=t.opts[j],ok=pick===t.ans;
+  app.querySelectorAll('.opt').forEach((b,k)=>{b.disabled=true;if(t.opts[k]===t.ans)b.classList.add('ok');else if(k===j)b.classList.add('bad')});
+  if(ok)S.score++;else S.wrong.push({...t,pick});
+  const last=S.i===S.list.length-1;
+  document.getElementById('after').innerHTML=`<div class="fb ${ok?'ok':'bad'}"><b>${ok?'答對了！':'答錯了，正確答案是：'+esc(t.ans)}</b>${esc(t.ex)}</div>
+  <button class="next" id="nx">${last?'看結果':'下一題 →'}</button>`;
+  const nx=document.getElementById('nx');nx.focus();
+  nx.onclick=()=>{if(last)result();else{S.i++;show()}};
+}
+function result(){
+  const n=S.list.length,p=Math.round(S.score/n*100);
+  const msg=p>=80?'非常好！繼續保持':p>=60?'不錯！再溫一溫錯題':'要加油！先重溫溫習筆記，再重做錯題';
+  app.innerHTML=`<div class="score"><div class="big">${S.score} / ${n}</div><div class="pct">答對率 ${p}%</div><div class="msg">${msg}</div></div>
+  <div class="row">${S.wrong.length?'<button class="next" id="rw">重做錯題（'+S.wrong.length+' 題）</button>':''}<button class="next" id="hm" style="background:var(--teal)">返回主頁</button></div>
+  ${S.wrong.length?`<div class="sec">錯題重溫</div><ul class="wrong">${S.wrong.map(w=>`<li><div class="wq">【${esc(w.u)}】${esc(w.q)}</div><div class="wy">你的答案：${esc(w.pick)}</div><div class="wa">正確答案：${esc(w.ans)}</div><div style="color:var(--mute)">${esc(w.ex)}</div></li>`).join('')}</ul>`:'<p class="note">全部答對！</p>'}`;
+  document.getElementById('hm').onclick=home;
+  const rw=document.getElementById('rw');
+  if(rw){const wl=S.wrong.map(w=>[w.u,w.q,[w.ans,...w.opts.filter(o=>o!==w.ans)],w.ex]);rw.onclick=()=>start(shuffle(wl),'重做錯題')}
+}
+home();
+}
+</script>
+</body>
+</html>
