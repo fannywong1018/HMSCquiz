@@ -164,7 +164,7 @@ function start(i){
 function turn(){
   const {c,s}=G.list[G.k],col=COLS[G.k%COLS.length];
   app.innerHTML=`<div class="hud"><div><div class="lab"><span>${esc(META.meter)}</span><span>${G.hp} / 100</span></div><div class="meter"><i style="width:${G.hp}%"></i></div></div><span class="pill">${esc(s.name.split('：')[1]||s.name)}</span></div>
-  <div class="floor" style="--n:${s.rooms.length}">${s.rooms.map((r,j)=>`<button class="room" data-r="${r[0]}"><span class="key">${j+1}</span>${ICON[r[3]]}<b>${esc(r[1])}</b><small>${esc(r[2])}</small></button>`).join('')}</div>
+  <div class="floor" style="--n:${s.rooms.length>4?3:s.rooms.length}">${s.rooms.map((r,j)=>`<button class="room" data-r="${r[0]}"><span class="key">${j+1}</span>${ICON[r[3]]}<b>${esc(r[1])}</b>${r[2]?`<small>${esc(r[2])}</small>`:''}</button>`).join('')}</div>
   <div class="case">${person(c[1],col)}<div><div class="who">${esc(c[0])}</div><div class="txt">${esc(c[2])}</div></div></div>
   <div class="ask">${esc(META.ask)}</div>
   <div id="fb"></div>
@@ -210,7 +210,7 @@ document.addEventListener('keydown',e=>{
   if(document.getElementById('pm')){if(e.key==='Escape'||e.key.toLowerCase()==='p'){document.getElementById('rs').click()}return}
   if(!G)return;
   if(e.key.toLowerCase()==='p'){pause();return}
-  const n=+e.key;if(n>=1&&n<=5&&!G.locked){const b=app.querySelectorAll('.room')[n-1];if(b)b.click()}
+  const n=+e.key;if(n>=1&&n<=6&&!G.locked){const b=app.querySelectorAll('.room')[n-1];if(b)b.click()}
 });
 home();
 }
