@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>壓力急救站</title>
+<meta name="claude:search" content="HMSC 學習遊戲：辨認壓力應對方式、艾利斯ABC理論、悲傷五階段及常見精神健康問題。">
+<style>
+/* VOICE: 輕鬆但認真的模擬遊戲，像學校健康週的攤位遊戲
+   IDEA: 社區關懷中心的值班枱——個案卡排隊，玩家把人送到正確房間
+   PICTURE: 上方是中心平面圖（四個房間），中間是當前個案卡
+   COLOUR/TYPE: 白底、深藍 #1F4E79、青綠 #2A9D8F、暖橙 #E76F51 作重點；Noto Sans TC
+   LAYOUT: 單欄最闊 860px；手機上房間變成 2×2 */
+:root{color-scheme:light dark;--bg:light-dark(#eef4f8,#0f1722);--card:light-dark(#fff,#172233);--ink:light-dark(#14212f,#e8eef6);--mute:light-dark(#5b6b7c,#9fb0c3);--navy:light-dark(#1F4E79,#8dbbe8);--teal:light-dark(#2A9D8F,#4fc3b3);--warm:#E76F51;--line:light-dark(#d5e0ea,#2a3a50);--ok:light-dark(#1e8e4e,#4cc382);--okbg:light-dark(#e6f6ec,#123524);--bad:light-dark(#c0392b,#ff7a6b);--badbg:light-dark(#fdecea,#3a1a17)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap">
+</head>
+<body>
+<style>
+.wrap{max-width:860px;margin:0 auto;padding:16px 14px 40px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.top h1{margin:0;font-size:clamp(22px,5vw,30px);font-weight:900;color:var(--navy);line-height:1.15}
+.top small{display:block;font-size:14px;font-weight:400;color:var(--mute)}
+.ctrl{display:flex;gap:8px}
+.ctrl button{border:2px solid var(--line);background:var(--card);border-radius:12px;padding:8px 14px;min-height:44px;font-size:15px}
+.panel{background:var(--card);border-radius:20px;box-shadow:0 8px 26px rgba(20,40,70,.10);padding:clamp(16px,3.5vw,28px)}
+</style>
+<div class="wrap">
+  <div class="top">
+    <h1>壓力急救站<small>健康管理與社會關懷科　主題冊 4（連繫主題冊 1）</small></h1>
+    <div class="ctrl"><a href="../games/" style="border:2px solid var(--line);background:var(--card);border-radius:12px;padding:8px 14px;min-height:44px;font-size:15px;color:inherit;text-decoration:none;display:inline-flex;align-items:center">遊戲大堂</a><span id="ctrl" style="display:contents"></span></div>
+  </div>
+  <main class="panel" id="app"><p style="text-align:center;color:var(--mute);padding:80px 0">載入中……</p></main>
+</div>
+
+<style>
+.lead{font-size:17px;margin:0 0 14px}
+.shifts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin:14px 0}
+.shift{border:0;border-radius:16px;padding:16px;text-align:left;color:#fff;min-height:110px;box-shadow:0 4px 12px rgba(0,0,0,.12);transition:transform .15s}
+.shift:hover{transform:translateY(-2px)}
+.shift b{display:block;font-size:19px;margin-bottom:4px}
+.shift span{font-size:14px;opacity:.95}
+.shift i{display:block;font-style:normal;font-size:13px;margin-top:8px;opacity:.9}
+.hud{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;margin-bottom:12px}
+.meter{height:16px;border-radius:99px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#E76F51,#e9c46a 45%,#2A9D8F 75%);transition:width .5s}
+.hud .lab{font-size:14px;color:var(--mute);display:flex;justify-content:space-between;margin-bottom:4px;gap:8px;flex-wrap:wrap}
+.pill{background:light-dark(#e8f2f9,#1e3248);color:var(--navy);border-radius:10px;padding:6px 12px;font-weight:700;font-size:15px;white-space:nowrap}
+.floor{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:10px;margin:6px 0 14px}
+@media(max-width:600px){.floor{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.room{position:relative;border:3px solid var(--line);border-radius:16px;background:light-dark(#f7fafc,#1b2940);padding:10px 8px 12px;min-height:118px;text-align:center;transition:border-color .2s,transform .15s,background .2s}
+.room:hover:not(:disabled){border-color:var(--teal);transform:translateY(-2px)}
+.room svg{width:46px;height:46px;display:block;margin:0 auto 4px}
+.room b{display:block;font-size:16px;line-height:1.25}
+.room small{display:block;font-size:12.5px;color:var(--mute);line-height:1.35;margin-top:2px}
+.room .key{position:absolute;top:6px;left:8px;font-size:12px;color:var(--mute)}
+.room.ok{border-color:var(--ok);background:var(--okbg)}
+.room.bad{border-color:var(--bad);background:var(--badbg)}
+.room:disabled{cursor:default}
+.case{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;border:2px dashed var(--line);border-radius:18px;padding:14px;animation:slide .35s ease-out}
+@keyframes slide{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:none}}
+.case svg{width:72px;height:72px}
+.case .who{font-weight:900;font-size:18px}
+.case .txt{font-size:17px;margin-top:2px}
+.ask{font-size:15px;color:var(--warm);font-weight:700;margin:12px 0 6px}
+.fb{border-radius:14px;padding:12px 14px;margin:12px 0 0;font-size:16px}
+.fb.ok{background:var(--okbg);border-left:6px solid var(--ok)}
+.fb.bad{background:var(--badbg);border-left:6px solid var(--bad)}
+.fb b{display:block}
+.go{display:block;width:100%;border:0;border-radius:14px;background:var(--navy);color:light-dark(#fff,#0f1722);font-size:18px;font-weight:700;padding:13px;min-height:52px;margin-top:12px}
+.go.alt{background:var(--teal)}
+.queue{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--mute);margin:10px 0 0;flex-wrap:wrap}
+.queue i{width:14px;height:14px;border-radius:50%;background:var(--line);display:inline-block}
+.queue i.done{background:var(--teal)}.queue i.miss{background:var(--warm)}
+.end{text-align:center}
+.stars{font-size:46px;letter-spacing:6px;color:#e9b949;line-height:1}
+.big{font-size:clamp(40px,11vw,60px);font-weight:900;color:var(--navy);line-height:1.1}
+.rev{list-style:none;padding:0;margin:14px 0;text-align:left}
+.rev li{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;font-size:15px}
+.rev .r1{font-weight:700}.rev .ra{color:var(--ok)}.rev .rb{color:var(--bad)}
+.rules{background:light-dark(#f4f8fb,#1b2940);border-radius:14px;padding:12px 16px;margin:10px 0;font-size:15.5px}
+.rules li{margin:3px 0}
+.modal{position:fixed;inset:0;background:rgba(10,20,35,.55);display:grid;place-items:center;padding:16px;z-index:9}
+.modal .panel{max-width:420px;width:100%;text-align:center}
+</style>
+
+<script>
+{
+const ICON={
+ brain:'<svg viewBox="0 0 48 48"><path d="M18 8a8 8 0 0 0-8 8 8 8 0 0 0-2 14 8 8 0 0 0 10 10h2V8zM30 8a8 8 0 0 1 8 8 8 8 0 0 1 2 14 8 8 0 0 1-10 10h-2V8z" fill="#9b5de5"/></svg>',
+ family:'<svg viewBox="0 0 48 48"><circle cx="14" cy="13" r="6" fill="#1F4E79"/><circle cx="34" cy="13" r="6" fill="#E76F51"/><circle cx="24" cy="25" r="4.5" fill="#2A9D8F"/><path d="M4 42c0-10 4-16 10-16s10 6 10 16M24 42c0-10 4-16 10-16s10 6 10 16" fill="#9cc8ee"/></svg>',
+ city:'<svg viewBox="0 0 48 48"><rect x="6" y="18" width="12" height="26" fill="#1F4E79"/><rect x="20" y="8" width="12" height="36" fill="#2A9D8F"/><rect x="34" y="22" width="9" height="22" fill="#E76F51"/><g fill="#fff"><rect x="9" y="22" width="3" height="3"/><rect x="24" y="12" width="3" height="3"/><rect x="24" y="20" width="3" height="3"/></g></svg>',
+ leaf:'<svg viewBox="0 0 48 48"><path d="M40 8C16 8 8 20 8 32c0 4 1 6 2 8 2-12 10-20 20-24-8 6-14 14-16 24 22 2 28-16 26-32z" fill="#2A9D8F"/></svg>',
+ law:'<svg viewBox="0 0 48 48"><path d="M24 6v34M10 40h28M12 14h24" stroke="#1F4E79" stroke-width="4"/><path d="M12 14 6 28h12zM36 14l-6 14h12z" fill="#e9b949"/></svg>',
+ book:'<svg viewBox="0 0 48 48"><path d="M6 10c8-3 14-1 18 3v28c-4-4-10-6-18-3zM42 10c-8-3-14-1-18 3v28c4-4 10-6 18-3z" fill="#1F4E79"/></svg>',
+ baby:'<svg viewBox="0 0 48 48"><circle cx="24" cy="22" r="16" fill="#f2c9a0"/><circle cx="18" cy="21" r="2" fill="#333"/><circle cx="30" cy="21" r="2" fill="#333"/><path d="M19 29c3 3 7 3 10 0" stroke="#333" stroke-width="2" fill="none"/></svg>',
+ bolt:'<svg viewBox="0 0 48 48"><path d="M28 4 10 28h12l-4 16 20-26H26z" fill="#e9b949"/></svg>',
+ clock:'<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="18" fill="none" stroke="#1F4E79" stroke-width="4"/><path d="M24 12v13l8 5" stroke="#E76F51" stroke-width="4" fill="none" stroke-linecap="round"/></svg>',
+ star:'<svg viewBox="0 0 48 48"><path d="m24 5 6 13 14 1-11 9 4 14-13-8-13 8 4-14L4 19l14-1z" fill="#e9b949"/></svg>',
+ no:'<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="18" fill="none" stroke="#c0392b" stroke-width="5"/><path d="m12 36 24-24" stroke="#c0392b" stroke-width="5"/></svg>',
+
+ home:'<svg viewBox="0 0 48 48"><rect x="8" y="20" width="32" height="22" rx="3" fill="#2A9D8F"/><path d="M4 22 24 6l20 16" fill="none" stroke="#1F4E79" stroke-width="4" stroke-linejoin="round"/><rect x="20" y="28" width="8" height="14" fill="#fff"/></svg>',
+ er:'<svg viewBox="0 0 48 48"><rect x="6" y="10" width="36" height="32" rx="4" fill="#E76F51"/><path d="M24 16v20M14 26h20" stroke="#fff" stroke-width="6"/></svg>',
+ hosp:'<svg viewBox="0 0 48 48"><rect x="10" y="4" width="28" height="40" rx="3" fill="#1F4E79"/><g fill="#9cc8ee"><rect x="15" y="10" width="6" height="6"/><rect x="27" y="10" width="6" height="6"/><rect x="15" y="20" width="6" height="6"/><rect x="27" y="20" width="6" height="6"/></g><rect x="20" y="32" width="8" height="12" fill="#fff"/></svg>',
+ shield:'<svg viewBox="0 0 48 48"><path d="M24 4 40 10v12c0 11-7 19-16 22C15 41 8 33 8 22V10z" fill="#2A9D8F"/><path d="m16 24 6 6 11-12" fill="none" stroke="#fff" stroke-width="4"/></svg>',
+ search:'<svg viewBox="0 0 48 48"><circle cx="20" cy="20" r="12" fill="none" stroke="#1F4E79" stroke-width="5"/><path d="m29 29 12 12" stroke="#E76F51" stroke-width="6" stroke-linecap="round"/></svg>',
+ heal:'<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="18" fill="#e9c46a"/><path d="M14 26c4 6 16 6 20 0" fill="none" stroke="#1F4E79" stroke-width="4" stroke-linecap="round"/><circle cx="18" cy="19" r="2.5" fill="#1F4E79"/><circle cx="30" cy="19" r="2.5" fill="#1F4E79"/></svg>',
+ coin:'<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="18" fill="#e9b949"/><circle cx="24" cy="24" r="12" fill="none" stroke="#b07d12" stroke-width="3"/><path d="M24 15v18M19 19h8a3 3 0 0 1 0 6h-6a3 3 0 0 0 0 6h8" fill="none" stroke="#7a560c" stroke-width="2.5"/></svg>',
+ care:'<svg viewBox="0 0 48 48"><path d="M24 42S6 30 6 18a9 9 0 0 1 18-3 9 9 0 0 1 18 3c0 12-18 24-18 24z" fill="#E76F51"/></svg>',
+ walk:'<svg viewBox="0 0 48 48"><circle cx="26" cy="8" r="5" fill="#1F4E79"/><path d="M26 14l-4 14 6 6 2 10M22 28l-6 14M24 18l8 6M24 18l-8 4" fill="none" stroke="#1F4E79" stroke-width="4" stroke-linecap="round"/></svg>',
+ hand:'<svg viewBox="0 0 48 48"><rect x="8" y="8" width="32" height="32" rx="6" fill="#2A9D8F"/><path d="M16 30V20m6 10V16m6 14V18m6 12V22" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>',
+ talk:'<svg viewBox="0 0 48 48"><path d="M8 10h32v20H22l-8 8v-8H8z" fill="#9b5de5"/><circle cx="17" cy="20" r="2.5" fill="#fff"/><circle cx="24" cy="20" r="2.5" fill="#fff"/><circle cx="31" cy="20" r="2.5" fill="#fff"/></svg>',
+ food:'<svg viewBox="0 0 48 48"><circle cx="24" cy="26" r="16" fill="#fff" stroke="#2A9D8F" stroke-width="4"/><circle cx="20" cy="24" r="4" fill="#e76f51"/><circle cx="28" cy="28" r="4" fill="#2A9D8F"/><circle cx="27" cy="20" r="3" fill="#e9c46a"/></svg>',
+ sw:'<svg viewBox="0 0 48 48"><circle cx="17" cy="14" r="6" fill="#1F4E79"/><circle cx="32" cy="16" r="5" fill="#E76F51"/><path d="M6 40c0-9 5-15 11-15s11 6 11 15M24 40c1-8 4-13 8-13s8 5 8 13" fill="#9cc8ee"/></svg>'
+};
+function person(age,col){ // simple figure; age: 'kid','adult','old'
+  const h=age==='old'?'#cfd6dd':age==='kid'?'#3b2a1e':'#2b2b2b';
+  return `<svg viewBox="0 0 72 72"><circle cx="36" cy="36" r="34" fill="${col}" opacity=".18"/><circle cx="36" cy="26" r="12" fill="#f2c9a0"/><path d="M24 24c0-9 6-13 12-13s12 4 12 13c-3-4-8-6-12-6s-9 2-12 6z" fill="${h}"/><path d="M14 66c2-16 11-22 22-22s20 6 22 22z" fill="${col}"/>${age==='old'?'<path d="M54 46v20" stroke="#7a5c3a" stroke-width="3"/>':''}</svg>`;
+}
+// 每更：rooms [id,名稱,說明,icon]；cases [誰, 年齡, 情境, 正確房間id, 解說]
+const META={"slug": "stress", "title": "壓力急救站", "sub": "健康管理與社會關懷科　主題冊 4（連繫主題冊 1）", "search": "HMSC 學習遊戲：辨認壓力應對方式、艾利斯ABC理論、悲傷五階段及常見精神健康問題。", "intro": "你是學校「壓力急救站」的當值學生大使。同學陸續前來，你要先判斷他們的情況屬於<b>哪一個精神健康概念</b>，才能給予合適支援。答對身心平衡指數上升。", "meter": "身心平衡指數", "ask": "屬於哪一項？", "mixName": "大考前夕：綜合挑戰", "mixGoal": "四個關卡的題目混合出現，隨機抽 12 題。", "books": "主題冊 1、4"};
+const SHIFTS=[{"id": "c", "name": "第一關：應對壓力的方式", "book": "主題冊 4", "col": "#2A9D8F", "goal": "判斷每位同學採用了哪一類應對方式。", "rule": ["問題為本：直接處理壓力的來源，例如訂計劃、找方法解決問題", "情緒為本：調節因壓力而來的情緒，例如做運動、聽音樂、傾訴", "逃避或不健康應對：逃避問題或用有害方法減壓，長遠令問題惡化"], "rooms": [["c1", "問題為本", "處理壓力來源", "search"], ["c2", "情緒為本", "調節情緒", "heal"], ["c3", "逃避／不健康應對", "長遠令問題惡化", "no"]], "cases": [["阿晴", "kid", "擔心考試溫習不完，於是把各科內容分成每日的溫習時間表。", "c1", "直接處理壓力來源＝問題為本。"], ["子朗", "kid", "與好友吵架後，先去跑步讓自己冷靜下來。", "c2", "以運動調節情緒＝情緒為本。"], ["阿傑", "kid", "功課太多，乾脆通宵打機，不去理會。", "c3", "逃避問題，長遠令壓力增加。"], ["小美", "kid", "數學追不上進度，主動放學後找老師補底。", "c1", "主動解決學習困難＝問題為本。"], ["詠琳", "kid", "比賽落敗後感到失落，寫日記抒發情緒。", "c2", "抒發情緒＝情緒為本。"], ["陳先生", "adult", "工作壓力大，每晚靠飲酒入睡。", "c3", "以酒精減壓屬不健康應對，可能引致成癮。"], ["李太", "adult", "照顧患病母親感到疲累，參加照顧者減壓班學習放鬆技巧。", "c2", "學習放鬆以調節情緒＝情緒為本。"], ["阿明", "adult", "擔心被裁員，於是報讀課程提升技能。", "c1", "處理壓力的源頭＝問題為本。"]]}, {"id": "abc", "name": "第二關：艾利斯ABC理論", "book": "主題冊 1、4", "col": "#1F4E79", "goal": "判斷每句說話屬於ABC理論的哪一部分。", "rule": ["A（誘發事件）：發生了甚麼事", "B（信念）：對事件的想法，可以是理性或非理性", "C（後果）：因信念而產生的情緒及行為", "D（駁斥）：質疑及挑戰非理性信念，換成理性想法", "影響情緒的是B（信念），而不是A（事件）本身"], "rooms": [["a", "A 誘發事件", "發生了甚麼事", "bolt"], ["b", "B 信念", "對事件的想法", "brain"], ["cc", "C 後果", "情緒及行為", "heal"], ["dd", "D 駁斥", "挑戰非理性信念", "talk"]], "cases": [["阿晴", "kid", "「今次中文測驗不合格。」", "a", "描述發生的事件＝A。"], ["阿晴", "kid", "「我一定是全班最蠢的人。」", "b", "對事件的想法（非理性信念）＝B。"], ["阿晴", "kid", "感到十分沮喪，一整晚不想吃飯。", "cc", "因信念而來的情緒及行為＝C。"], ["阿晴", "kid", "「一次測驗不合格，不代表我甚麼都做不好。」", "dd", "挑戰非理性信念＝D。"], ["子朗", "kid", "「好朋友在走廊上見到我，沒有打招呼。」", "a", "描述發生的事件＝A。"], ["子朗", "kid", "「他一定是討厭我。」", "b", "武斷的想法（非理性信念）＝B。"], ["子朗", "kid", "「他可能根本沒看見我，我可以直接問他。」", "dd", "以理性想法取代非理性信念＝D。"], ["子朗", "kid", "整天悶悶不樂，避開那位朋友。", "cc", "情緒及行為反應＝C。"]]}, {"id": "g", "name": "第三關：悲傷的階段", "book": "主題冊 1", "col": "#9b5de5", "goal": "經歷失去後，判斷人物正處於悲傷的哪一個階段。", "rule": ["否認：不相信事情發生", "憤怒：對自己、他人或命運感到憤怒", "討價還價：嘗試用條件換取改變結果", "抑鬱：感到極度失落、無助", "接受：面對現實，重新適應生活", "階段不一定按次序出現，亦可能重覆"], "rooms": [["g1", "否認", "不相信事情發生", "no"], ["g2", "憤怒", "埋怨自己、他人或命運", "bolt"], ["g3", "討價還價", "用條件換取改變", "coin"], ["g4", "抑鬱", "極度失落無助", "heal"], ["g5", "接受", "面對現實，重新適應", "star"]], "cases": [["陳太", "adult", "丈夫確診癌症，她說：「一定是醫院搞錯了報告。」", "g1", "不相信事情發生＝否認。"], ["阿傑", "kid", "爺爺過世，他大叫：「為甚麼醫生救不到他！」", "g2", "對他人感到憤怒＝憤怒。"], ["李先生", "adult", "「只要讓我病好，我以後每天都做運動。」", "g3", "嘗試用條件換取結果＝討價還價。"], ["小美", "kid", "寵物狗離世後，整天哭泣，對甚麼都提不起勁。", "g4", "極度失落＝抑鬱。"], ["黃婆婆", "old", "老伴離世一年後，參加長者中心活動，開始新生活。", "g5", "面對現實並重新適應生活＝接受。"], ["阿明", "adult", "被公司裁員後，仍然每天穿西裝出門，像平日上班一樣。", "g1", "不肯面對事實＝否認。"], ["何先生", "adult", "中風後不能再工作，常常對家人發脾氣。", "g2", "對處境感到憤怒並向他人發洩＝憤怒。"], ["張小姐", "adult", "「如果我當初早點發現就好了……」整天自責、失眠。", "g4", "極度失落、無助＝抑鬱。"]]}, {"id": "m", "name": "第四關：常見精神健康問題", "book": "主題冊 4", "col": "#E76F51", "goal": "按徵狀描述，判斷最可能是哪一種精神健康問題，再建議及早求助。", "rule": ["抑鬱症：持續情緒低落、失去興趣、睡眠及食慾改變，持續最少兩星期", "廣泛性焦慮症：對多件事情過度及難以控制的擔憂，伴隨肌肉緊張、坐立不安", "強迫症：反覆出現強迫思想，並以重覆行為減輕焦慮", "思覺失調：與現實脫節，例如出現幻覺、妄想、思想紊亂", "遊戲只作概念辨識，診斷必須由專業人員作出"], "rooms": [["m1", "抑鬱症", "持續低落、失去興趣", "heal"], ["m2", "廣泛性焦慮症", "過度擔憂、緊張", "clock"], ["m3", "強迫症", "強迫思想及重覆行為", "hand"], ["m4", "思覺失調", "幻覺、妄想", "brain"]], "cases": [["阿玲", "adult", "近一個月情緒持續低落，對以前喜歡的事失去興趣，又失眠。", "m1", "持續低落及失去興趣超過兩星期＝抑鬱症徵狀。"], ["陳先生", "adult", "整天擔心工作、健康、家人等各種事情，難以停止，經常肌肉繃緊。", "m2", "對多件事過度擔憂＝廣泛性焦慮症徵狀。"], ["阿強", "kid", "總覺得手很髒，一天洗手幾十次，否則非常焦慮。", "m3", "強迫思想加重覆行為＝強迫症徵狀。"], ["阿欣", "kid", "聽到別人聽不到的聲音，又深信有人在監視她。", "m4", "幻聽及妄想＝思覺失調徵狀。"], ["李太", "adult", "出門後要回家檢查門鎖十多次才安心。", "m3", "反覆檢查以減輕焦慮＝強迫症徵狀。"], ["阿傑", "kid", "說話內容跳來跳去，別人難以明白，又覺得電視在向他傳遞訊息。", "m4", "思想紊亂及妄想＝思覺失調徵狀。"], ["王伯", "old", "老伴離世後幾個月仍然食慾不振、經常覺得自己沒有價值。", "m1", "持續低落及無價值感＝抑鬱症徵狀。"], ["小美", "kid", "考試前後幾個月都擔心很多不同事情，坐立不安、難以集中。", "m2", "長期而廣泛的擔憂＝廣泛性焦慮症徵狀。"]]}];
+const app=document.getElementById('app'),ctrl=document.getElementById('ctrl');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const COLS=['#2A9D8F','#E76F51','#1F4E79','#9b5de5','#e9a23b'];
+let G=null,paused=false;
+
+function setCtrl(inGame){
+  ctrl.innerHTML=inGame?'<button id="cp">暫停</button><button id="ch">主頁</button>':'';
+  if(inGame){document.getElementById('cp').onclick=pause;document.getElementById('ch').onclick=home}
+}
+function home(){
+  G=null;setCtrl(false);
+  app.innerHTML=`<p class="lead">${META.intro}</p>
+  <div class="shifts">${SHIFTS.map((s,i)=>`<button class="shift" data-i="${i}" style="background:${s.col}"><b>${esc(s.name)}</b><span>${esc(s.goal)}</span><i>${esc(s.book)}・${s.cases.length} 題</i></button>`).join('')}
+  <button class="shift" data-i="mix" style="background:#3a4a5c"><b>${esc(META.mixName)}</b><span>${esc(META.mixGoal)}</span><i>${esc(META.books)}</i></button></div>
+  <p style="font-size:14px;color:var(--mute);margin:4px 0 0">可用滑鼠、觸控或鍵盤數字鍵作答；Enter 下一題；P 暫停。</p>`;
+  app.querySelectorAll('.shift').forEach(b=>b.onclick=()=>ready(b.dataset.i));
+}
+function ready(i){
+  const mix=i==='mix';
+  const s=mix?{name:META.mixName,goal:META.mixGoal,rule:['題目來自不同關卡，選項會跟着題目轉換，先看清楚今次屬哪一類',META.meter+'由 50 開始：答對 +8，答錯 −10','指數跌到 0 即挑戰失敗；完成所有題目即可看評級']}:SHIFTS[+i];
+  setCtrl(false);
+  app.innerHTML=`<h2 style="margin:0 0 6px;color:var(--navy)">${esc(s.name)}</h2><p class="lead">${esc(s.goal)}</p>
+  <div class="rules"><b>重溫要點</b><ul style="margin:6px 0 0;padding-left:20px">${s.rule.map(r=>`<li>${esc(r)}</li>`).join('')}${mix?'':`<li>${esc(META.meter)}由 50 開始：答對 +8，答錯 −10；跌到 0 即失敗</li>`}</ul></div>
+  <button class="go" id="st">開始</button><button class="go alt" id="bk">返回</button>`;
+  document.getElementById('st').onclick=()=>start(i);document.getElementById('bk').onclick=home;
+  document.getElementById('st').focus();
+}
+function start(i){
+  let list;
+  if(i==='mix'){list=shuffle(SHIFTS.flatMap(s=>s.cases.map(c=>({c,s})))).slice(0,12)}
+  else{const s=SHIFTS[+i];list=shuffle(s.cases).map(c=>({c,s}))}
+  G={i,list,k:0,hp:50,ok:0,log:[],locked:false};
+  setCtrl(true);turn();
+}
+function turn(){
+  const {c,s}=G.list[G.k],col=COLS[G.k%COLS.length];
+  app.innerHTML=`<div class="hud"><div><div class="lab"><span>${esc(META.meter)}</span><span>${G.hp} / 100</span></div><div class="meter"><i style="width:${G.hp}%"></i></div></div><span class="pill">${esc(s.name.split('：')[1]||s.name)}</span></div>
+  <div class="floor" style="--n:${s.rooms.length}">${s.rooms.map((r,j)=>`<button class="room" data-r="${r[0]}"><span class="key">${j+1}</span>${ICON[r[3]]}<b>${esc(r[1])}</b><small>${esc(r[2])}</small></button>`).join('')}</div>
+  <div class="case">${person(c[1],col)}<div><div class="who">${esc(c[0])}</div><div class="txt">${esc(c[2])}</div></div></div>
+  <div class="ask">${esc(META.ask)}</div>
+  <div id="fb"></div>
+  <div class="queue">第 ${G.k+1} / ${G.list.length} 題　${G.list.map((_,j)=>`<i class="${j<G.k?(G.log[j].ok?'done':'miss'):''}"></i>`).join('')}</div>`;
+  G.locked=false;
+  app.querySelectorAll('.room').forEach(b=>b.onclick=()=>pick(b.dataset.r));
+}
+function pick(rid){
+  if(G.locked||paused)return;G.locked=true;
+  const {c,s}=G.list[G.k],ok=rid===c[3];
+  const right=s.rooms.find(r=>r[0]===c[3])[1],mine=s.rooms.find(r=>r[0]===rid)[1];
+  G.hp=Math.max(0,Math.min(100,G.hp+(ok?8:-10)));if(ok)G.ok++;
+  G.log.push({ok,who:c[0],txt:c[2],right,mine,ex:c[4]});
+  app.querySelectorAll('.room').forEach(b=>{b.disabled=true;if(b.dataset.r===c[3])b.classList.add('ok');else if(b.dataset.r===rid)b.classList.add('bad')});
+  app.querySelector('.meter i').style.width=G.hp+'%';
+  app.querySelector('.lab span:last-child').textContent=G.hp+' / 100';
+  const last=G.k===G.list.length-1||G.hp<=0;
+  document.getElementById('fb').innerHTML=`<div class="fb ${ok?'ok':'bad'}"><b>${ok?'答對了！（+8）':'答錯了（−10）。正確答案：'+esc(right)}</b>${esc(c[4])}</div>
+  <button class="go" id="nx">${G.hp<=0?'看結果':last?'完成':'下一題 →'}</button>`;
+  const nx=document.getElementById('nx');nx.focus();nx.onclick=next;
+}
+function next(){if(G.hp<=0||G.k===G.list.length-1)end();else{G.k++;turn()}}
+function end(){
+  setCtrl(false);
+  const n=G.log.length,fail=G.hp<=0,st=fail?0:G.hp>=85?3:G.hp>=65?2:1;
+  const msg=fail?META.meter+'跌到 0，挑戰失敗！先重溫要點再試。':st===3?'出色！概念掌握得很好。':st===2?'表現不錯，重溫錯誤的個案會更好。':'完成了，但仍有不少題目答錯，再試一次！';
+  const wrong=G.log.filter(l=>!l.ok);
+  app.innerHTML=`<div class="end"><div class="stars">${'★'.repeat(st)}${'☆'.repeat(3-st)}</div><div class="big">${G.hp}</div><div style="color:var(--mute)">${esc(META.meter)}　｜　答對 ${G.ok} / ${n} 題</div><p style="font-size:18px;font-weight:700">${msg}</p></div>
+  ${wrong.length?`<h3 style="color:var(--navy);margin:16px 0 6px">錯題檢討</h3><ul class="rev">${wrong.map(w=>`<li><div class="r1">${esc(w.who)}：${esc(w.txt)}</div><div class="rb">你的答案：${esc(w.mine)}</div><div class="ra">正確答案：${esc(w.right)}</div><div style="color:var(--mute)">${esc(w.ex)}</div></li>`).join('')}</ul>`:''}
+  <button class="go" id="ag">再玩一次（個案次序會改變）</button><button class="go alt" id="hm">選擇其他關卡</button>`;
+  document.getElementById('ag').onclick=()=>start(G.i);document.getElementById('hm').onclick=home;
+}
+function pause(){
+  if(!G||paused)return;paused=true;
+  const m=document.createElement('div');m.className='modal';m.id='pm';
+  m.innerHTML='<div class="panel"><h2 style="margin:0 0 8px;color:var(--navy)">已暫停</h2><p>題目會在這裏等你。</p><button class="go" id="rs">繼續</button><button class="go alt" id="rq">重新開始這一關</button></div>';
+  document.body.appendChild(m);
+  const close=()=>{m.remove();paused=false};
+  document.getElementById('rs').onclick=close;document.getElementById('rs').focus();
+  document.getElementById('rq').onclick=()=>{close();start(G.i)};
+}
+document.addEventListener('keydown',e=>{
+  if(document.getElementById('pm')){if(e.key==='Escape'||e.key.toLowerCase()==='p'){document.getElementById('rs').click()}return}
+  if(!G)return;
+  if(e.key.toLowerCase()==='p'){pause();return}
+  const n=+e.key;if(n>=1&&n<=5&&!G.locked){const b=app.querySelectorAll('.room')[n-1];if(b)b.click()}
+});
+home();
+}
+</script>
+</body>
+</html>

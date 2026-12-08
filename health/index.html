@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>健康生活一週</title>
+<meta name="claude:search" content="HMSC 學習遊戲：辨認健康的層面、健康決定因素、營養素功能及體適能要素。">
+<style>
+/* VOICE: 輕鬆但認真的模擬遊戲，像學校健康週的攤位遊戲
+   IDEA: 社區關懷中心的值班枱——個案卡排隊，玩家把人送到正確房間
+   PICTURE: 上方是中心平面圖（四個房間），中間是當前個案卡
+   COLOUR/TYPE: 白底、深藍 #1F4E79、青綠 #2A9D8F、暖橙 #E76F51 作重點；Noto Sans TC
+   LAYOUT: 單欄最闊 860px；手機上房間變成 2×2 */
+:root{color-scheme:light dark;--bg:light-dark(#eef4f8,#0f1722);--card:light-dark(#fff,#172233);--ink:light-dark(#14212f,#e8eef6);--mute:light-dark(#5b6b7c,#9fb0c3);--navy:light-dark(#1F4E79,#8dbbe8);--teal:light-dark(#2A9D8F,#4fc3b3);--warm:#E76F51;--line:light-dark(#d5e0ea,#2a3a50);--ok:light-dark(#1e8e4e,#4cc382);--okbg:light-dark(#e6f6ec,#123524);--bad:light-dark(#c0392b,#ff7a6b);--badbg:light-dark(#fdecea,#3a1a17)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap">
+</head>
+<body>
+<style>
+.wrap{max-width:860px;margin:0 auto;padding:16px 14px 40px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.top h1{margin:0;font-size:clamp(22px,5vw,30px);font-weight:900;color:var(--navy);line-height:1.15}
+.top small{display:block;font-size:14px;font-weight:400;color:var(--mute)}
+.ctrl{display:flex;gap:8px}
+.ctrl button{border:2px solid var(--line);background:var(--card);border-radius:12px;padding:8px 14px;min-height:44px;font-size:15px}
+.panel{background:var(--card);border-radius:20px;box-shadow:0 8px 26px rgba(20,40,70,.10);padding:clamp(16px,3.5vw,28px)}
+</style>
+<div class="wrap">
+  <div class="top">
+    <h1>健康生活一週<small>健康管理與社會關懷科　主題冊 2、3</small></h1>
+    <div class="ctrl"><a href="../games/" style="border:2px solid var(--line);background:var(--card);border-radius:12px;padding:8px 14px;min-height:44px;font-size:15px;color:inherit;text-decoration:none;display:inline-flex;align-items:center">遊戲大堂</a><span id="ctrl" style="display:contents"></span></div>
+  </div>
+  <main class="panel" id="app"><p style="text-align:center;color:var(--mute);padding:80px 0">載入中……</p></main>
+</div>
+
+<style>
+.lead{font-size:17px;margin:0 0 14px}
+.shifts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin:14px 0}
+.shift{border:0;border-radius:16px;padding:16px;text-align:left;color:#fff;min-height:110px;box-shadow:0 4px 12px rgba(0,0,0,.12);transition:transform .15s}
+.shift:hover{transform:translateY(-2px)}
+.shift b{display:block;font-size:19px;margin-bottom:4px}
+.shift span{font-size:14px;opacity:.95}
+.shift i{display:block;font-style:normal;font-size:13px;margin-top:8px;opacity:.9}
+.hud{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;margin-bottom:12px}
+.meter{height:16px;border-radius:99px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#E76F51,#e9c46a 45%,#2A9D8F 75%);transition:width .5s}
+.hud .lab{font-size:14px;color:var(--mute);display:flex;justify-content:space-between;margin-bottom:4px;gap:8px;flex-wrap:wrap}
+.pill{background:light-dark(#e8f2f9,#1e3248);color:var(--navy);border-radius:10px;padding:6px 12px;font-weight:700;font-size:15px;white-space:nowrap}
+.floor{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:10px;margin:6px 0 14px}
+@media(max-width:600px){.floor{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.room{position:relative;border:3px solid var(--line);border-radius:16px;background:light-dark(#f7fafc,#1b2940);padding:10px 8px 12px;min-height:118px;text-align:center;transition:border-color .2s,transform .15s,background .2s}
+.room:hover:not(:disabled){border-color:var(--teal);transform:translateY(-2px)}
+.room svg{width:46px;height:46px;display:block;margin:0 auto 4px}
+.room b{display:block;font-size:16px;line-height:1.25}
+.room small{display:block;font-size:12.5px;color:var(--mute);line-height:1.35;margin-top:2px}
+.room .key{position:absolute;top:6px;left:8px;font-size:12px;color:var(--mute)}
+.room.ok{border-color:var(--ok);background:var(--okbg)}
+.room.bad{border-color:var(--bad);background:var(--badbg)}
+.room:disabled{cursor:default}
+.case{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;border:2px dashed var(--line);border-radius:18px;padding:14px;animation:slide .35s ease-out}
+@keyframes slide{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:none}}
+.case svg{width:72px;height:72px}
+.case .who{font-weight:900;font-size:18px}
+.case .txt{font-size:17px;margin-top:2px}
+.ask{font-size:15px;color:var(--warm);font-weight:700;margin:12px 0 6px}
+.fb{border-radius:14px;padding:12px 14px;margin:12px 0 0;font-size:16px}
+.fb.ok{background:var(--okbg);border-left:6px solid var(--ok)}
+.fb.bad{background:var(--badbg);border-left:6px solid var(--bad)}
+.fb b{display:block}
+.go{display:block;width:100%;border:0;border-radius:14px;background:var(--navy);color:light-dark(#fff,#0f1722);font-size:18px;font-weight:700;padding:13px;min-height:52px;margin-top:12px}
+.go.alt{background:var(--teal)}
+.queue{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--mute);margin:10px 0 0;flex-wrap:wrap}
+.queue i{width:14px;height:14px;border-radius:50%;background:var(--line);display:inline-block}
+.queue i.done{background:var(--teal)}.queue i.miss{background:var(--warm)}
+.end{text-align:center}
+.stars{font-size:46px;letter-spacing:6px;color:#e9b949;line-height:1}
+.big{font-size:clamp(40px,11vw,60px);font-weight:900;color:var(--navy);line-height:1.1}
+.rev{list-style:none;padding:0;margin:14px 0;text-align:left}
+.rev li{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;font-size:15px}
+.rev .r1{font-weight:700}.rev .ra{color:var(--ok)}.rev .rb{color:var(--bad)}
+.rules{background:light-dark(#f4f8fb,#1b2940);border-radius:14px;padding:12px 16px;margin:10px 0;font-size:15.5px}
+.rules li{margin:3px 0}
+.modal{position:fixed;inset:0;background:rgba(10,20,35,.55);display:grid;place-items:center;padding:16px;z-index:9}
+.modal .panel{max-width:420px;width:100%;text-align:center}
+</style>
+
+<script>
+{
+const ICON={
+ brain:'<svg viewBox="0 0 48 48"><path d="M18 8a8 8 0 0 0-8 8 8 8 0 0 0-2 14 8 8 0 0 0 10 10h2V8zM30 8a8 8 0 0 1 8 8 8 8 0 0 1 2 14 8 8 0 0 1-10 10h-2V8z" fill="#9b5de5"/></svg>',
+ family:'<svg viewBox="0 0 48 48"><circle cx="14" cy="13" r="6" fill="#1F4E79"/><circle cx="34" cy="13" r="6" fill="#E76F51"/><circle cx="24" cy="25" r="4.5" fill="#2A9D8F"/><path d="M4 42c0-10 4-16 10-16s10 6 10 16M24 42c0-10 4-16 10-16s10 6 10 16" fill="#9cc8ee"/></svg>',
+ city:'<svg viewBox="0 0 48 48"><rect x="6" y="18" width="12" height="26" fill="#1F4E79"/><rect x="20" y="8" width="12" height="36" fill="#2A9D8F"/><rect x="34" y="22" width="9" height="22" fill="#E76F51"/><g fill="#fff"><rect x="9" y="22" width="3" height="3"/><rect x="24" y="12" width="3" height="3"/><rect x="24" y="20" width="3" height="3"/></g></svg>',
+ leaf:'<svg viewBox="0 0 48 48"><path d="M40 8C16 8 8 20 8 32c0 4 1 6 2 8 2-12 10-20 20-24-8 6-14 14-16 24 22 2 28-16 26-32z" fill="#2A9D8F"/></svg>',
+ law:'<svg viewBox="0 0 48 48"><path d="M24 6v34M10 40h28M12 14h24" stroke="#1F4E79" stroke-width="4"/><path d="M12 14 6 28h12zM36 14l-6 14h12z" fill="#e9b949"/></svg>',
+ book:'<svg viewBox="0 0 48 48"><path d="M6 10c8-3 14-1 18 3v28c-4-4-10-6-18-3zM42 10c-8-3-14-1-18 3v28c4-4 10-6 18-3z" fill="#1F4E79"/></svg>',
+ baby:'<svg viewBox="0 0 48 48"><circle cx="24" cy="22" r="16" fill="#f2c9a0"/><circle cx="18" cy="21" r="2" fill="#333"/><circle cx="30" cy="21" r="2" fill="#333"/><path d="M19 29c3 3 7 3 10 0" stroke="#333" stroke-width="2" fill="none"/></svg>',
+ bolt:'<svg viewBox="0 0 48 48"><path d="M28 4 10 28h12l-4 16 20-26H26z" fill="#e9b949"/></svg>',
+ clock:'<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="18" fill="none" stroke="#1F4E79" stroke-width="4"/><path d="M24 12v13l8 5" stroke="#E76F51" stroke-width="4" fill="none" stroke-linecap="round"/></svg>',
+ star:'<svg viewBox="0 0 48 48"><path d="m24 5 6 13 14 1-11 9 4 14-13-8-13 8 4-14L4 19l14-1z" fill="#e9b949"/></svg>',
+ no:'<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="18" fill="none" stroke="#c0392b" stroke-width="5"/><path d="m12 36 24-24" stroke="#c0392b" stroke-width="5"/></svg>',
+
+ home:'<svg viewBox="0 0 48 48"><rect x="8" y="20" width="32" height="22" rx="3" fill="#2A9D8F"/><path d="M4 22 24 6l20 16" fill="none" stroke="#1F4E79" stroke-width="4" stroke-linejoin="round"/><rect x="20" y="28" width="8" height="14" fill="#fff"/></svg>',
+ er:'<svg viewBox="0 0 48 48"><rect x="6" y="10" width="36" height="32" rx="4" fill="#E76F51"/><path d="M24 16v20M14 26h20" stroke="#fff" stroke-width="6"/></svg>',
+ hosp:'<svg viewBox="0 0 48 48"><rect x="10" y="4" width="28" height="40" rx="3" fill="#1F4E79"/><g fill="#9cc8ee"><rect x="15" y="10" width="6" height="6"/><rect x="27" y="10" width="6" height="6"/><rect x="15" y="20" width="6" height="6"/><rect x="27" y="20" width="6" height="6"/></g><rect x="20" y="32" width="8" height="12" fill="#fff"/></svg>',
+ shield:'<svg viewBox="0 0 48 48"><path d="M24 4 40 10v12c0 11-7 19-16 22C15 41 8 33 8 22V10z" fill="#2A9D8F"/><path d="m16 24 6 6 11-12" fill="none" stroke="#fff" stroke-width="4"/></svg>',
+ search:'<svg viewBox="0 0 48 48"><circle cx="20" cy="20" r="12" fill="none" stroke="#1F4E79" stroke-width="5"/><path d="m29 29 12 12" stroke="#E76F51" stroke-width="6" stroke-linecap="round"/></svg>',
+ heal:'<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="18" fill="#e9c46a"/><path d="M14 26c4 6 16 6 20 0" fill="none" stroke="#1F4E79" stroke-width="4" stroke-linecap="round"/><circle cx="18" cy="19" r="2.5" fill="#1F4E79"/><circle cx="30" cy="19" r="2.5" fill="#1F4E79"/></svg>',
+ coin:'<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="18" fill="#e9b949"/><circle cx="24" cy="24" r="12" fill="none" stroke="#b07d12" stroke-width="3"/><path d="M24 15v18M19 19h8a3 3 0 0 1 0 6h-6a3 3 0 0 0 0 6h8" fill="none" stroke="#7a560c" stroke-width="2.5"/></svg>',
+ care:'<svg viewBox="0 0 48 48"><path d="M24 42S6 30 6 18a9 9 0 0 1 18-3 9 9 0 0 1 18 3c0 12-18 24-18 24z" fill="#E76F51"/></svg>',
+ walk:'<svg viewBox="0 0 48 48"><circle cx="26" cy="8" r="5" fill="#1F4E79"/><path d="M26 14l-4 14 6 6 2 10M22 28l-6 14M24 18l8 6M24 18l-8 4" fill="none" stroke="#1F4E79" stroke-width="4" stroke-linecap="round"/></svg>',
+ hand:'<svg viewBox="0 0 48 48"><rect x="8" y="8" width="32" height="32" rx="6" fill="#2A9D8F"/><path d="M16 30V20m6 10V16m6 14V18m6 12V22" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>',
+ talk:'<svg viewBox="0 0 48 48"><path d="M8 10h32v20H22l-8 8v-8H8z" fill="#9b5de5"/><circle cx="17" cy="20" r="2.5" fill="#fff"/><circle cx="24" cy="20" r="2.5" fill="#fff"/><circle cx="31" cy="20" r="2.5" fill="#fff"/></svg>',
+ food:'<svg viewBox="0 0 48 48"><circle cx="24" cy="26" r="16" fill="#fff" stroke="#2A9D8F" stroke-width="4"/><circle cx="20" cy="24" r="4" fill="#e76f51"/><circle cx="28" cy="28" r="4" fill="#2A9D8F"/><circle cx="27" cy="20" r="3" fill="#e9c46a"/></svg>',
+ sw:'<svg viewBox="0 0 48 48"><circle cx="17" cy="14" r="6" fill="#1F4E79"/><circle cx="32" cy="16" r="5" fill="#E76F51"/><path d="M6 40c0-9 5-15 11-15s11 6 11 15M24 40c1-8 4-13 8-13s8 5 8 13" fill="#9cc8ee"/></svg>'
+};
+function person(age,col){ // simple figure; age: 'kid','adult','old'
+  const h=age==='old'?'#cfd6dd':age==='kid'?'#3b2a1e':'#2b2b2b';
+  return `<svg viewBox="0 0 72 72"><circle cx="36" cy="36" r="34" fill="${col}" opacity=".18"/><circle cx="36" cy="26" r="12" fill="#f2c9a0"/><path d="M24 24c0-9 6-13 12-13s12 4 12 13c-3-4-8-6-12-6s-9 2-12 6z" fill="${h}"/><path d="M14 66c2-16 11-22 22-22s20 6 22 22z" fill="${col}"/>${age==='old'?'<path d="M54 46v20" stroke="#7a5c3a" stroke-width="3"/>':''}</svg>`;
+}
+// 每更：rooms [id,名稱,說明,icon]；cases [誰, 年齡, 情境, 正確房間id, 解說]
+const META={"slug": "health", "title": "健康生活一週", "sub": "健康管理與社會關懷科　主題冊 2、3", "search": "HMSC 學習遊戲：辨認健康的層面、健康決定因素、營養素功能及體適能要素。", "intro": "這一週你是學生阿晴的健康顧問。每天都有新情況，你要判斷它屬於<b>哪一個健康概念</b>。答對健康指數上升；答錯會看到解說。", "meter": "健康指數", "ask": "屬於哪一項？", "mixName": "週日：綜合挑戰", "mixGoal": "四天的題目混合出現，隨機抽 12 題。", "books": "主題冊 2、3"};
+const SHIFTS=[{"id": "d", "name": "星期一：健康的層面", "book": "主題冊 2", "col": "#1F4E79", "goal": "判斷每個情況主要反映哪一個健康層面。", "rule": ["生理健康：身體各系統運作正常，有足夠體能應付日常生活", "心理健康：能認識及管理情緒、面對壓力", "社交健康：能與人建立及維繫良好關係", "靈性健康：有人生意義、目標及價值觀，感到內心平安", "各層面互相影響，題目問的是「主要」反映哪一層面"], "rooms": [["d1", "生理健康", "身體及體能", "walk"], ["d2", "心理健康", "情緒及壓力", "brain"], ["d3", "社交健康", "人際關係", "family"], ["d4", "靈性健康", "人生意義、價值觀", "star"]], "cases": [["阿晴", "kid", "每晚睡足8小時，日間精神充足，上體育課不易疲倦。", "d1", "睡眠及體能狀態＝生理健康。"], ["阿晴", "kid", "測驗成績不理想，懂得調整心情，再訂溫習計劃。", "d2", "能管理情緒、面對挫折＝心理健康。"], ["阿晴", "kid", "轉校後很快認識新朋友，並能與同學合作完成專題。", "d3", "建立及維繫人際關係＝社交健康。"], ["阿晴", "kid", "參加義工服務後，覺得幫助別人令生活更有意義。", "d4", "找到人生意義及價值＝靈性健康。"], ["陳伯", "old", "退休後覺得人生失去目標，不知道每天為何而活。", "d4", "缺乏人生意義和目標＝靈性健康欠佳。"], ["小美", "kid", "經常與家人吵架，在學校也不願與人交談。", "d3", "人際關係出現問題＝社交健康欠佳。"], ["阿傑", "adult", "長期焦慮、容易發脾氣，無法放鬆。", "d2", "情緒及壓力管理出現困難＝心理健康欠佳。"], ["李太", "adult", "血壓長期偏高，爬樓梯也會氣喘。", "d1", "身體機能及體能下降＝生理健康欠佳。"]]}, {"id": "f", "name": "星期二：健康決定因素", "book": "主題冊 2", "col": "#2A9D8F", "goal": "判斷影響健康的因素屬於哪一個層面。", "rule": ["個人生活方式：飲食、運動、吸煙、飲酒等個人行為", "社區及社交網絡：家人、朋友、鄰里的支援及影響", "生活及工作條件：住屋、教育、工作環境、醫療服務、食水與衞生", "社會經濟、文化及環境條件：政府政策、經濟狀況、文化價值觀、自然環境、全球化、科技進步"], "rooms": [["f1", "個人生活方式", "個人行為習慣", "food"], ["f2", "社區及社交網絡", "家人、朋友、鄰里", "family"], ["f3", "生活及工作條件", "住屋、教育、工作、醫療", "home"], ["f4", "社會經濟、文化及環境", "政策、經濟、文化、全球化", "city"]], "cases": [["阿明", "adult", "每天吸一包煙，又很少運動。", "f1", "吸煙及缺乏運動屬個人生活方式。"], ["黃婆婆", "old", "獨居，鄰居每天上門探望，有事會陪她看醫生。", "f2", "鄰里的支援屬社區及社交網絡。"], ["劉先生一家", "adult", "住在狹窄劏房，通風差，家人經常咳嗽。", "f3", "住屋環境屬生活及工作條件。"], ["社會", "adult", "經濟衰退，失業率上升，市民精神健康受影響。", "f4", "經濟狀況屬宏觀的社會經濟條件。"], ["陳小姐", "adult", "在工廠工作，長期接觸化學品又缺乏保護裝備。", "f3", "工作環境屬生活及工作條件。"], ["香港", "adult", "外賣平台普及，市民更常吃高油高鹽的快餐。", "f4", "科技進步及全球化改變飲食文化＝社會經濟、文化及環境條件。"], ["阿傑", "kid", "朋友都喝酒，他為了融入群體也開始喝酒。", "f2", "朋輩的影響屬社區及社交網絡。"], ["小欣", "kid", "每天吃早餐，並且多菜少肉。", "f1", "飲食習慣屬個人生活方式。"]]}, {"id": "n", "name": "星期三：營養素", "book": "主題冊 3", "col": "#E76F51", "goal": "按身體情況，判斷最需要哪一種營養素。", "rule": ["蛋白質：生長及修補身體組織", "鈣質：建造骨骼及牙齒；長期不足增加骨質疏鬆風險", "鐵質：製造血紅素運送氧氣；不足會引致缺鐵性貧血", "膳食纖維：促進腸道蠕動，預防便秘"], "rooms": [["n1", "蛋白質", "生長、修補組織", "walk"], ["n2", "鈣質", "骨骼及牙齒", "shield"], ["n3", "鐵質", "製造血紅素", "heal"], ["n4", "膳食纖維", "腸道健康", "leaf"]], "cases": [["阿晴", "kid", "經常頭暈、面色蒼白，驗血發現血紅素偏低。", "n3", "血紅素不足＝缺鐵性貧血，需要補充鐵質。"], ["何婆婆", "old", "停經多年，醫生提醒她要預防骨質疏鬆。", "n2", "鈣質有助維持骨骼健康。"], ["小俊", "kid", "正值青春期快速長高，又剛做完手術，傷口要癒合。", "n1", "生長及修補身體組織需要蛋白質。"], ["陳先生", "adult", "很少吃蔬菜水果，經常便秘。", "n4", "膳食纖維促進腸道蠕動，預防便秘。"], ["素食的李小姐", "adult", "不吃肉類，容易疲倦，驗血發現貧血。", "n3", "肉類是鐵質的主要來源，不吃肉要留意鐵質攝取。"], ["小朋友", "kid", "正換牙，牙醫提醒要多飲奶。", "n2", "奶類含豐富鈣質，有助建造牙齒及骨骼。"], ["運動員阿傑", "adult", "每天重量訓練，希望肌肉得到修補。", "n1", "肌肉組織修補需要蛋白質。"], ["王太", "adult", "想多吃全穀類、豆類及蔬果，改善腸道健康。", "n4", "全穀類、豆類及蔬果含豐富膳食纖維。"]]}, {"id": "t", "name": "星期四：體適能", "book": "主題冊 3", "col": "#9b5de5", "goal": "判斷每項測試或運動主要針對哪一個健康體適能要素。", "rule": ["心肺耐力：心臟、肺部及血管長時間供氧的能力", "肌肉力量與耐力：肌肉發力及持續工作的能力", "柔韌度：關節的活動幅度", "身體組成：體脂肪與非脂肪組織的比例，可用BMI、腰圍、體脂率反映"], "rooms": [["t1", "心肺耐力", "長時間供氧", "care"], ["t2", "肌肉力量與耐力", "發力、持續工作", "bolt"], ["t3", "柔韌度", "關節活動幅度", "walk"], ["t4", "身體組成", "體脂比例", "search"]], "cases": [["阿晴", "kid", "體育課做9分鐘跑。", "t1", "長時間跑步測試心肺耐力。"], ["小俊", "kid", "做「坐地前伸」測試。", "t3", "坐地前伸測試腰背及大腿後肌的柔韌度。"], ["阿傑", "kid", "測試1分鐘內可做多少次仰臥起坐。", "t2", "重覆動作測試肌肉耐力。"], ["護士", "adult", "為學生量度身高體重，計算BMI。", "t4", "BMI用作估算身體組成。"], ["李太", "adult", "每星期游泳三次，每次30分鐘。", "t1", "持續的帶氧運動提升心肺耐力。"], ["陳先生", "adult", "量度腰圍，檢查是否有中央肥胖。", "t4", "腰圍反映腹部脂肪＝身體組成。"], ["小美", "kid", "上芭蕾舞課，每次都做伸展練習。", "t3", "伸展練習提升柔韌度。"], ["阿明", "adult", "做掌上壓及深蹲訓練。", "t2", "阻力訓練提升肌肉力量與耐力。"]]}];
+const app=document.getElementById('app'),ctrl=document.getElementById('ctrl');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const COLS=['#2A9D8F','#E76F51','#1F4E79','#9b5de5','#e9a23b'];
+let G=null,paused=false;
+
+function setCtrl(inGame){
+  ctrl.innerHTML=inGame?'<button id="cp">暫停</button><button id="ch">主頁</button>':'';
+  if(inGame){document.getElementById('cp').onclick=pause;document.getElementById('ch').onclick=home}
+}
+function home(){
+  G=null;setCtrl(false);
+  app.innerHTML=`<p class="lead">${META.intro}</p>
+  <div class="shifts">${SHIFTS.map((s,i)=>`<button class="shift" data-i="${i}" style="background:${s.col}"><b>${esc(s.name)}</b><span>${esc(s.goal)}</span><i>${esc(s.book)}・${s.cases.length} 題</i></button>`).join('')}
+  <button class="shift" data-i="mix" style="background:#3a4a5c"><b>${esc(META.mixName)}</b><span>${esc(META.mixGoal)}</span><i>${esc(META.books)}</i></button></div>
+  <p style="font-size:14px;color:var(--mute);margin:4px 0 0">可用滑鼠、觸控或鍵盤數字鍵作答；Enter 下一題；P 暫停。</p>`;
+  app.querySelectorAll('.shift').forEach(b=>b.onclick=()=>ready(b.dataset.i));
+}
+function ready(i){
+  const mix=i==='mix';
+  const s=mix?{name:META.mixName,goal:META.mixGoal,rule:['題目來自不同關卡，選項會跟着題目轉換，先看清楚今次屬哪一類',META.meter+'由 50 開始：答對 +8，答錯 −10','指數跌到 0 即挑戰失敗；完成所有題目即可看評級']}:SHIFTS[+i];
+  setCtrl(false);
+  app.innerHTML=`<h2 style="margin:0 0 6px;color:var(--navy)">${esc(s.name)}</h2><p class="lead">${esc(s.goal)}</p>
+  <div class="rules"><b>重溫要點</b><ul style="margin:6px 0 0;padding-left:20px">${s.rule.map(r=>`<li>${esc(r)}</li>`).join('')}${mix?'':`<li>${esc(META.meter)}由 50 開始：答對 +8，答錯 −10；跌到 0 即失敗</li>`}</ul></div>
+  <button class="go" id="st">開始</button><button class="go alt" id="bk">返回</button>`;
+  document.getElementById('st').onclick=()=>start(i);document.getElementById('bk').onclick=home;
+  document.getElementById('st').focus();
+}
+function start(i){
+  let list;
+  if(i==='mix'){list=shuffle(SHIFTS.flatMap(s=>s.cases.map(c=>({c,s})))).slice(0,12)}
+  else{const s=SHIFTS[+i];list=shuffle(s.cases).map(c=>({c,s}))}
+  G={i,list,k:0,hp:50,ok:0,log:[],locked:false};
+  setCtrl(true);turn();
+}
+function turn(){
+  const {c,s}=G.list[G.k],col=COLS[G.k%COLS.length];
+  app.innerHTML=`<div class="hud"><div><div class="lab"><span>${esc(META.meter)}</span><span>${G.hp} / 100</span></div><div class="meter"><i style="width:${G.hp}%"></i></div></div><span class="pill">${esc(s.name.split('：')[1]||s.name)}</span></div>
+  <div class="floor" style="--n:${s.rooms.length}">${s.rooms.map((r,j)=>`<button class="room" data-r="${r[0]}"><span class="key">${j+1}</span>${ICON[r[3]]}<b>${esc(r[1])}</b><small>${esc(r[2])}</small></button>`).join('')}</div>
+  <div class="case">${person(c[1],col)}<div><div class="who">${esc(c[0])}</div><div class="txt">${esc(c[2])}</div></div></div>
+  <div class="ask">${esc(META.ask)}</div>
+  <div id="fb"></div>
+  <div class="queue">第 ${G.k+1} / ${G.list.length} 題　${G.list.map((_,j)=>`<i class="${j<G.k?(G.log[j].ok?'done':'miss'):''}"></i>`).join('')}</div>`;
+  G.locked=false;
+  app.querySelectorAll('.room').forEach(b=>b.onclick=()=>pick(b.dataset.r));
+}
+function pick(rid){
+  if(G.locked||paused)return;G.locked=true;
+  const {c,s}=G.list[G.k],ok=rid===c[3];
+  const right=s.rooms.find(r=>r[0]===c[3])[1],mine=s.rooms.find(r=>r[0]===rid)[1];
+  G.hp=Math.max(0,Math.min(100,G.hp+(ok?8:-10)));if(ok)G.ok++;
+  G.log.push({ok,who:c[0],txt:c[2],right,mine,ex:c[4]});
+  app.querySelectorAll('.room').forEach(b=>{b.disabled=true;if(b.dataset.r===c[3])b.classList.add('ok');else if(b.dataset.r===rid)b.classList.add('bad')});
+  app.querySelector('.meter i').style.width=G.hp+'%';
+  app.querySelector('.lab span:last-child').textContent=G.hp+' / 100';
+  const last=G.k===G.list.length-1||G.hp<=0;
+  document.getElementById('fb').innerHTML=`<div class="fb ${ok?'ok':'bad'}"><b>${ok?'答對了！（+8）':'答錯了（−10）。正確答案：'+esc(right)}</b>${esc(c[4])}</div>
+  <button class="go" id="nx">${G.hp<=0?'看結果':last?'完成':'下一題 →'}</button>`;
+  const nx=document.getElementById('nx');nx.focus();nx.onclick=next;
+}
+function next(){if(G.hp<=0||G.k===G.list.length-1)end();else{G.k++;turn()}}
+function end(){
+  setCtrl(false);
+  const n=G.log.length,fail=G.hp<=0,st=fail?0:G.hp>=85?3:G.hp>=65?2:1;
+  const msg=fail?META.meter+'跌到 0，挑戰失敗！先重溫要點再試。':st===3?'出色！概念掌握得很好。':st===2?'表現不錯，重溫錯誤的個案會更好。':'完成了，但仍有不少題目答錯，再試一次！';
+  const wrong=G.log.filter(l=>!l.ok);
+  app.innerHTML=`<div class="end"><div class="stars">${'★'.repeat(st)}${'☆'.repeat(3-st)}</div><div class="big">${G.hp}</div><div style="color:var(--mute)">${esc(META.meter)}　｜　答對 ${G.ok} / ${n} 題</div><p style="font-size:18px;font-weight:700">${msg}</p></div>
+  ${wrong.length?`<h3 style="color:var(--navy);margin:16px 0 6px">錯題檢討</h3><ul class="rev">${wrong.map(w=>`<li><div class="r1">${esc(w.who)}：${esc(w.txt)}</div><div class="rb">你的答案：${esc(w.mine)}</div><div class="ra">正確答案：${esc(w.right)}</div><div style="color:var(--mute)">${esc(w.ex)}</div></li>`).join('')}</ul>`:''}
+  <button class="go" id="ag">再玩一次（個案次序會改變）</button><button class="go alt" id="hm">選擇其他關卡</button>`;
+  document.getElementById('ag').onclick=()=>start(G.i);document.getElementById('hm').onclick=home;
+}
+function pause(){
+  if(!G||paused)return;paused=true;
+  const m=document.createElement('div');m.className='modal';m.id='pm';
+  m.innerHTML='<div class="panel"><h2 style="margin:0 0 8px;color:var(--navy)">已暫停</h2><p>題目會在這裏等你。</p><button class="go" id="rs">繼續</button><button class="go alt" id="rq">重新開始這一關</button></div>';
+  document.body.appendChild(m);
+  const close=()=>{m.remove();paused=false};
+  document.getElementById('rs').onclick=close;document.getElementById('rs').focus();
+  document.getElementById('rq').onclick=()=>{close();start(G.i)};
+}
+document.addEventListener('keydown',e=>{
+  if(document.getElementById('pm')){if(e.key==='Escape'||e.key.toLowerCase()==='p'){document.getElementById('rs').click()}return}
+  if(!G)return;
+  if(e.key.toLowerCase()==='p'){pause();return}
+  const n=+e.key;if(n>=1&&n<=5&&!G.locked){const b=app.querySelectorAll('.room')[n-1];if(b)b.click()}
+});
+home();
+}
+</script>
+</body>
+</html>
