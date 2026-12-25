@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>26/27 Mock1 改善練習｜健社科</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap">
+<style>
+:root{--bg:#f4f7fb;--card:#fff;--ink:#14212f;--mute:#546577;--navy:#1F4E79;--teal:#1f7f74;--line:#d3dee8;--ok:#1e7e46;--okbg:#e6f6ec;--bad:#b83224;--badbg:#fdecea;--soft:#e8f2f9}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:clamp(12px,4vw,28px) 14px 48px}
+.head{background:var(--navy);color:#fff;border-radius:20px 20px 0 0;padding:18px 20px;text-align:center}
+.head h1{margin:0;font-size:clamp(23px,5.6vw,32px);line-height:1.2;font-weight:900}
+.head p{margin:4px 0 0;font-size:15px}
+.card{background:var(--card);border-radius:0 0 20px 20px;padding:clamp(18px,4vw,30px);min-height:440px;box-shadow:0 10px 30px rgba(20,40,70,.1)}
+.sec{font-size:19px;font-weight:900;margin:24px 0 10px;color:var(--navy)}
+.steps{margin:0 0 6px;padding-left:1.4em}
+.idrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.idrow label{font-weight:700}
+.idrow input{flex:1 1 160px;max-width:260px}
+input,textarea{border:2px solid #9fb0c0;border-radius:12px;padding:11px 13px;background:#fff;width:100%}
+textarea{min-height:120px;resize:vertical;line-height:1.7}
+.bk{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:14px;padding:11px 14px;margin:0 0 9px;min-height:60px}
+.bk:hover{border-color:var(--teal)}
+.bk .n{background:var(--navy);color:#fff;border-radius:9px;text-align:center;font-weight:900;padding:5px 0}
+.bk.done .n{background:var(--ok)}
+.bk b{display:block;line-height:1.35}
+.bk .st{font-size:15px;color:var(--mute);white-space:nowrap}
+.bk.done .st{color:var(--ok);font-weight:700}
+.btn{display:block;width:100%;border:0;border-radius:14px;background:var(--navy);color:#fff;font-size:18px;font-weight:700;padding:13px;min-height:52px;margin-top:10px}
+.btn.t{background:var(--teal)}
+.btn.o{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+.btn:disabled{background:#dfe6ec;color:#546577;cursor:not-allowed}
+.back{border:0;background:none;color:var(--navy);font-size:16px;font-weight:700;padding:6px 0;min-height:44px}
+.bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin:4px 0 14px}
+.bar i{display:block;height:100%;background:var(--teal)}
+.meta{display:flex;justify-content:space-between;gap:10px;font-size:15px;color:var(--mute);flex-wrap:wrap;align-items:center}
+.tag{display:inline-block;background:var(--soft);color:var(--navy);border-radius:8px;padding:2px 10px;font-size:15px;font-weight:700;margin:0 6px 4px 0}
+.q{font-size:clamp(19px,4.6vw,22px);font-weight:700;line-height:1.55;margin:10px 0 16px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:2px solid var(--line);background:#fff;border-radius:14px;padding:12px 14px;margin:0 0 10px;min-height:56px}
+.opt:hover:not(:disabled){border-color:var(--teal)}
+.opt .k{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--line);font-weight:700;font-size:15px}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.ok .k{background:var(--ok);color:#fff}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}.opt.bad .k{background:var(--bad);color:#fff}
+.opt:disabled{cursor:default;color:var(--ink)}
+.fb{border-radius:14px;padding:13px 16px;margin:12px 0}
+.fb.ok{background:var(--okbg);border:1px solid var(--ok)}.fb.bad{background:var(--badbg);border:1px solid var(--bad)}.fb.in{background:var(--soft);border:1px solid #9cbdd6}
+.fb b.h{display:block}
+.pt{display:flex;gap:12px;align-items:flex-start;border:2px solid var(--line);border-radius:12px;padding:11px 13px;margin:0 0 8px;cursor:pointer}
+.pt input{width:24px;height:24px;flex:none;margin:2px 0 0;accent-color:var(--teal)}
+.pt small{display:block;font-size:15px;color:var(--mute)}
+.pt:has(input:checked){border-color:var(--ok);background:var(--okbg)}
+.big{font-size:clamp(42px,12vw,64px);font-weight:900;color:var(--navy);line-height:1.1;text-align:center}
+.cen{text-align:center}.mut{color:var(--mute);font-size:16px}
+.w{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 10px;font-size:16px}
+.w .y{color:var(--bad)}.w .a{color:var(--ok)}
+#rep{min-height:260px;font-size:15px}
+.err{color:var(--bad);font-weight:700;min-height:1.6em;margin:6px 0 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="head"><h1>26/27 Mock1 改善練習</h1><p>健社科　中六　｜　按主題冊分類</p></header>
+<main class="card" id="app"></main>
+</div>
+<script src="data.js"></script>
+<script>
+{
+const app=document.getElementById('app'),$=id=>document.getElementById(id),KEY='hmsc_mock1_2627';
+Q.forEach((q,i)=>{const n=Q.slice(0,i).filter(x=>x.b===q.b).length+1;q.id=q.b+'-'+n});
+const BK=Object.keys(UNITS).sort((a,b)=>parseInt(a)-parseInt(b)||a.localeCompare(b));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+// 統一異體字、全形字、空格及標點，方便核對名稱
+const norm=s=>String(s).normalize('NFKC').replace(/衛/g,'衞').replace(/[\s《》〈〉「」『』()。，、.,:：]/g,'').replace(/[∕⁄]/g,'/').replace(/mmHg|毫米水銀柱|或以上/gi,'');
+let D={id:'',a:{}};
+try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.a)D=x}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}};
+const of=b=>Q.filter(q=>q.b===b),done=q=>!!D.a[q.id],auto=q=>q.t!=='wr';
+let S=null;
+const go=h=>{app.innerHTML=h;window.scrollTo(0,0)};
+
+function home(){
+  S=null;const n=Q.filter(done).length;
+  go(`<ol class="steps"><li>逐本主題冊完成練習，進度會自動儲存在這部裝置。</li><li>短答題先自己寫，再對照給分點自評。</li><li>完成後按「查看及複製成績紀錄」，貼到 Google Classroom 交功課。</li></ol>
+  <div class="idrow"><label for="sid">班別及學號</label><input id="sid" placeholder="例如 6A(01)" maxlength="12" value="${esc(D.id)}"></div>
+  <div class="sec">選擇主題冊</div>
+  <div class="meta"><span>整體進度</span><span>${n} / ${Q.length} 題</span></div><div class="bar"><i style="width:${n/Q.length*100}%"></i></div>
+  ${BK.map(b=>{const l=of(b),d=l.filter(done).length;return `<button class="bk ${d===l.length?'done':''}" data-b="${b}"><span class="n">${b}</span><b>${UNITS[b]}</b><span class="st">${d===l.length?'✓ 已完成':d+' / '+l.length+' 題'}</span></button>`}).join('')}
+  <button class="btn t" id="rp" ${n?'':'disabled'}>查看及複製成績紀錄</button>`);
+  $('sid').oninput=e=>{D.id=e.target.value.trim();save()};
+  app.querySelectorAll('.bk').forEach(x=>x.onclick=()=>open(x.dataset.b));
+  $('rp').onclick=report;
+}
+function open(b){const l=of(b).filter(q=>!done(q));l.length?run(l,b,false):sum(b)}
+function run(list,b,retry){S={list,b,retry,i:0};show()}
+function show(){
+  const t=S.list[S.i],all=of(S.b),pos=all.indexOf(t)+1;
+  const kind={mc:'選擇題',ty:'名稱題',wr:'短答題'}[t.t];
+  let body='';
+  if(t.t==='mc'){S.o=t.o||shuffle(t.a);body=S.o.map((o,j)=>`<button class="opt" data-j="${j}"><span class="k">${'ABCD'[j]}</span><span>${esc(o)}</span></button>`).join('')}
+  else if(t.t==='ty')body=`<form id="f"><input id="v" aria-label="你的答案" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${esc(t.ph||'在此輸入答案')}"><p class="err" id="er" role="alert"></p><button class="btn">提交答案</button></form>`;
+  else body=`<form id="f"><textarea id="v" aria-label="你的答案" placeholder="先自己作答，提交後才顯示給分點及參考答案"></textarea><p class="err" id="er" role="alert"></p><button class="btn">提交，然後對照給分點</button></form>`;
+  go(`<div class="meta"><button class="back" id="bk">← 主題冊目錄</button><span>${S.retry?'重做錯題　'+(S.i+1)+' / '+S.list.length:'第 '+pos+' / '+all.length+' 題'}</span></div>
+  <div class="bar"><i style="width:${(S.retry?S.i/S.list.length:(pos-1)/all.length)*100}%"></i></div>
+  <span class="tag">主題冊 ${t.b}　${UNITS[t.b]}</span><span class="tag">${kind}</span>
+  <div class="q">${esc(t.q)}</div><div id="body">${body}</div><div id="after" aria-live="polite"></div>`);
+  $('bk').onclick=home;
+  if(t.t==='mc')app.querySelectorAll('.opt').forEach(x=>x.onclick=()=>{
+    const v=S.o[+x.dataset.j],ok=v===t.a[0];
+    app.querySelectorAll('.opt').forEach((y,k)=>{y.disabled=true;if(S.o[k]===t.a[0])y.classList.add('ok');else if(y===x)y.classList.add('bad')});
+    rec(t,ok,v);fb(t,ok,'');
+  });
+  else $('f').onsubmit=e=>{
+    e.preventDefault();const v=$('v').value.trim();
+    if(!v){$('er').textContent='請先輸入答案。不肯定也要嘗試作答，切勿留空。';$('v').focus();return}
+    if(t.t==='ty'){
+      const n=norm(v),ok=t.a.some(a=>norm(a)===n),k=Object.keys(t.w||{}).find(k=>norm(k)===n);
+      $('v').readOnly=true;$('f').querySelector('.btn').remove();$('er').remove();
+      rec(t,ok,v);fb(t,ok,k?t.w[k]:'');
+    }else{
+      if(v.length<5){$('er').textContent='答案太短，請寫成完整句子。';$('v').focus();return}
+      $('v').readOnly=true;$('f').querySelector('.btn').remove();$('er').remove();self(t,v);
+    }
+  };
+}
+function rec(t,ok,v){
+  const o=D.a[t.id];
+  if(S.retry&&o){if(ok)o.fix=1}else D.a[t.id]={ok:ok?1:0,v};
+  save();
+}
+function next(){
+  const last=S.i===S.list.length-1;
+  $('nx').textContent=last?'看這本主題冊的結果':'下一題 →';
+  $('nx').onclick=()=>{if(last)sum(S.b);else{S.i++;show()}};
+  $('nx').focus({preventScroll:true});
+}
+function fb(t,ok,hint){
+  $('after').innerHTML=`<div class="fb ${ok?'ok':'bad'}"><b class="h">${ok?'答對了！':'未答對。正確答案：'+esc(t.a[0])}</b>${hint?esc(hint)+'<br>':''}${esc(t.e)}<br><span class="mut">Mock1 對應題目：${esc(t.r)}</span></div><button class="btn" id="nx"></button>`;
+  next();$('after').scrollIntoView({block:'nearest'});
+}
+function self(t,v){
+  $('after').innerHTML=`<div class="fb in"><b class="h">參考答案</b>${esc(t.m)}<br><b>留意：</b>${esc(t.e)}<br><span class="mut">Mock1 對應題目：${esc(t.r)}</span></div>
+  <div class="sec">對照給分點自評（只剔你真正寫到的）</div>
+  ${t.p.map((p,i)=>{const f=p[1].filter(k=>v.includes(k));return `<label class="pt"><input type="checkbox" data-i="${i}"><span>${esc(p[0])}${p[2]?'（'+p[2]+' 分）':''}<small>${f.length?'在你的答案找到：'+f.map(esc).join('、'):'未在你的答案找到常用關鍵詞，請再看清楚'}</small></span></label>`}).join('')}
+  <button class="btn" id="cf">確認自評</button><div id="af2"></div>`;
+  $('after').scrollIntoView({block:'start'});
+  $('cf').onclick=()=>{
+    const c=[...app.querySelectorAll('.pt input')],h=c.map(x=>x.checked);c.forEach(x=>x.disabled=true);
+    const s=t.all?(h.every(Boolean)?t.mx:0):t.p.reduce((n,p,i)=>n+(h[i]?p[2]:0),0);
+    const o=D.a[t.id];if(S.retry&&o){if(s===t.mx)o.fix=1;o.v2=v}else D.a[t.id]={s,v};
+    save();$('cf').remove();
+    $('af2').innerHTML=`<div class="fb ${s===t.mx?'ok':'bad'}"><b class="h">自評得分：${s} / ${t.mx}</b>${s===t.mx?'給分點齊全。':'把欠缺的給分點抄入筆記，稍後可以重做。'}</div><button class="btn" id="nx"></button>`;
+    next();$('af2').scrollIntoView({block:'nearest'});
+  };
+}
+const full=q=>{const x=D.a[q.id];return auto(q)?!!x.ok:x.s===q.mx};
+const tally=l=>{const d=l.filter(done),a=d.filter(auto),w=d.filter(q=>!auto(q));return{a:a.filter(full).length,an:a.length,w:w.reduce((n,q)=>n+D.a[q.id].s,0),wn:w.reduce((n,q)=>n+q.mx,0)}};
+const line=t=>[t.an?`選擇及名稱題 ${t.a}/${t.an}`:'',t.wn?`短答題自評 ${t.w}/${t.wn} 分`:''].filter(Boolean).join('；');
+function sum(b){
+  const l=of(b),t=tally(l),bad=l.filter(q=>done(q)&&!full(q)),todo=bad.filter(q=>!D.a[q.id].fix),i=BK.findIndex((x,k)=>k>BK.indexOf(b)&&of(x).some(q=>!done(q)));
+  const nx=i>=0?BK[i]:BK.find(x=>of(x).some(q=>!done(q)));
+  go(`<button class="back" id="bk">← 主題冊目錄</button><p class="cen mut" style="margin:6px 0">主題冊 ${b}　${UNITS[b]}</p>
+  <div class="big">${t.a} / ${t.an}</div><p class="cen" style="margin:4px 0">選擇及名稱題首次答對</p>
+  ${t.wn?`<p class="cen" style="margin:4px 0"><b>短答題自評：${t.w} / ${t.wn} 分</b></p>`:''}
+  ${todo.length?`<button class="btn" id="re">重做未掌握的題目（${todo.length} 題）</button>`:''}
+  ${nx?`<button class="btn ${todo.length?'o':''}" id="go">繼續：主題冊 ${nx}　${UNITS[nx]}</button>`:'<button class="btn t" id="rp">全部完成，查看及複製成績紀錄</button>'}
+  ${bad.length?`<div class="sec">需要改善的題目</div>${bad.map(q=>`<div class="w"><b>${esc(q.q)}</b><div class="y">你的答案：${esc(D.a[q.id].v)}</div><div class="a">${auto(q)?'正確答案：'+esc(q.a[0]):'參考答案：'+esc(q.m)}</div><div class="mut">${esc(q.e)}${D.a[q.id].fix?'　<b>✓ 重做後已改正</b>':''}</div></div>`).join('')}`:'<p class="cen">全部掌握，做得好！</p>'}`);
+  $('bk').onclick=home;if($('re'))$('re').onclick=()=>run(todo,b,true);if($('go'))$('go').onclick=()=>open(nx);if($('rp'))$('rp').onclick=report;
+}
+function text(){
+  const d=Q.filter(done),dt=new Date(),L=[];
+  L.push('健社科 26/27 Mock1 改善練習　成績紀錄','班別及學號：'+(D.id||'（未填寫）'),`日期：${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}`,`完成題數：${d.length}/${Q.length}`,line(tally(Q)),'','【各主題冊】');
+  BK.forEach(b=>{const l=of(b),n=l.filter(done).length;L.push(n?`${b} ${UNITS[b]}：${line(tally(l))}${n<l.length?`（只完成 ${n}/${l.length} 題）`:''}`:`${b} ${UNITS[b]}：未做`)});
+  const bad=d.filter(q=>auto(q)&&!full(q));
+  L.push('','【首次答錯的題目】');if(!bad.length)L.push('沒有');
+  bad.forEach(q=>L.push(`${q.id}（${q.r}）我的答案：${D.a[q.id].v}｜正確：${q.a[0]}${D.a[q.id].fix?'｜已改正':''}`));
+  const w=d.filter(q=>!auto(q));
+  if(w.length){L.push('','【短答題答案】');w.forEach(q=>{const x=D.a[q.id];L.push(`${q.id} ${q.q}`,`我的答案：${x.v}`,`自評：${x.s}/${q.mx}`);if(x.v2)L.push(`重做：${x.v2}`);L.push('')})}
+  return L.join('\n').trim();
+}
+function report(){
+  const n=Q.length-Q.filter(done).length,b=BK.find(x=>of(x).some(q=>!done(q)));
+  go(`<button class="back" id="bk">← 主題冊目錄</button><div class="sec" style="margin-top:4px">成績紀錄</div>
+  ${n?`<div class="fb bad"><b class="h">尚有 ${n} 題未完成</b>仍可先複製，但交功課前請依老師指示完成。</div>`:'<div class="fb ok"><b class="h">全部完成，做得好！</b></div>'}
+  <div class="idrow" style="margin-bottom:12px"><label for="sid">班別及學號</label><input id="sid" placeholder="例如 6A(01)" maxlength="12" value="${esc(D.id)}"></div>
+  <textarea id="rep" readonly aria-label="成績紀錄"></textarea>
+  <button class="btn t" id="cp">複製成績紀錄</button><p class="cen" id="ms" role="status" style="min-height:1.6em"></p>
+  <div class="fb in"><b class="h">怎樣交功課</b>在 Google Classroom 開啟這份功課 → 加入或建立 → Google 文件 → 貼上紀錄 → 繳交。</div>
+  <button class="btn o" id="rs">清除紀錄，重新開始</button>`);
+  const up=()=>$('rep').value=text();up();
+  $('bk').onclick=home;$('sid').oninput=e=>{D.id=e.target.value.trim();save();up()};
+  $('cp').onclick=async()=>{
+    if(!D.id){$('ms').textContent='請先填寫班別及學號。';$('sid').focus();return}
+    let ok=false;try{await navigator.clipboard.writeText($('rep').value);ok=true}catch(e){$('rep').select();try{ok=document.execCommand('copy')}catch(e){}}
+    $('ms').textContent=ok?'已複製，可以貼到 Google 文件。':'未能自動複製，請長按上方文字，全選後複製。';
+  };
+  let arm=0;$('rs').onclick=()=>{if(!arm){arm=1;$('rs').textContent='再按一次，確定清除所有答案';return}D={id:D.id,a:{}};save();home()};
+}
+const h=decodeURIComponent(location.hash.slice(1)).toUpperCase();
+UNITS[h]?open(h):home();
+}
+</script>
+</body>
+</html>

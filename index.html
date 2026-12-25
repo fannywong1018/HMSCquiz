@@ -45,7 +45,7 @@ button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
 .mode{display:block;width:100%;border:0;border-radius:18px;padding:18px 16px;margin:0 0 14px;color:#fff;font-size:20px;font-weight:700;box-shadow:0 4px 12px rgba(0,0,0,.12);transition:transform .15s}
 .mode:hover{transform:translateY(-2px)}
 .mode small{display:block;font-size:14px;font-weight:400;opacity:.92;margin-top:2px}
-.m1{background:#3f9e5f}.m2{background:#3d7fb8}.m3{background:#8a5cb5}
+a.mode{text-align:center;text-decoration:none}.m4{background:#b5532f}.m1{background:#3f9e5f}.m2{background:#3d7fb8}.m3{background:#8a5cb5}
 .note{font-size:14px;color:var(--mute);text-align:center;margin:18px 0 0}
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 18px}
 .chip{border:2px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:10px 14px;font-size:15px;min-height:44px;text-align:left}
@@ -181,8 +181,9 @@ function home(){
   <button class="mode m1" data-m="r">模式 1：隨機 20 題<small>從題庫隨機抽出 20 題</small></button>
   <button class="mode m2" data-m="a">模式 2：全題庫測驗<small>共 ${BANK.length} 題，次序隨機</small></button>
   <button class="mode m3" data-m="u">模式 3：按主題冊練習<small>揀一本主題冊專心溫</small></button>
+  <a class="mode m4" href="mock1/">26/27 Mock1 改善練習（中六）<small>針對 Mock1 常見失分位，按主題冊分類；可作功課提交</small></a>
   <p class="note">每題作答後會即時顯示對錯及解說；完成後可重做錯題。</p>`;
-  app.querySelectorAll('.mode').forEach(b=>b.onclick=()=>{
+  app.querySelectorAll('button.mode').forEach(b=>b.onclick=()=>{
     const m=b.dataset.m;
     if(m==='r')start(shuffle(BANK).slice(0,20),'隨機 20 題');
     else if(m==='a')start(shuffle(BANK),'全題庫測驗');
