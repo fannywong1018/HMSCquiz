@@ -18,9 +18,6 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
 .card{background:var(--card);border-radius:0 0 20px 20px;padding:clamp(18px,4vw,30px);min-height:440px;box-shadow:0 10px 30px rgba(20,40,70,.1)}
 .sec{font-size:19px;font-weight:900;margin:24px 0 10px;color:var(--navy)}
 .steps{margin:0 0 6px;padding-left:1.4em}
-.idrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px}
-.idrow label{font-weight:700}
-.idrow input{flex:1 1 160px;max-width:260px}
 input,textarea{border:2px solid #9fb0c0;border-radius:12px;padding:11px 13px;background:#fff;width:100%}
 textarea{min-height:120px;resize:vertical;line-height:1.7}
 .bk{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:14px;padding:11px 14px;margin:0 0 9px;min-height:60px}
@@ -57,7 +54,6 @@ textarea{min-height:120px;resize:vertical;line-height:1.7}
 .cen{text-align:center}.mut{color:var(--mute);font-size:16px}
 .w{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 10px;font-size:16px}
 .w .y{color:var(--bad)}.w .a{color:var(--ok)}
-#rep{min-height:260px;font-size:15px}
 .err{color:var(--bad);font-weight:700;min-height:1.6em;margin:6px 0 0}
 </style>
 </head>
@@ -76,7 +72,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 // 統一異體字、全形字、空格及標點，方便核對名稱
 const norm=s=>String(s).normalize('NFKC').replace(/衛/g,'衞').replace(/[\s《》〈〉「」『』()。，、.,:：]/g,'').replace(/[∕⁄]/g,'/').replace(/mmHg|毫米水銀柱|或以上/gi,'');
-let D={id:'',a:{}};
+let D={a:{}};
 try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.a)D=x}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}};
 const of=b=>Q.filter(q=>q.b===b),done=q=>!!D.a[q.id],auto=q=>q.t!=='wr';
@@ -85,15 +81,13 @@ const go=h=>{app.innerHTML=h;window.scrollTo(0,0)};
 
 function home(){
   S=null;const n=Q.filter(done).length;
-  go(`<ol class="steps"><li>逐本主題冊完成練習，進度會自動儲存在這部裝置。</li><li>短答題先自己寫，再對照給分點自評。</li><li>完成後按「查看及複製成績紀錄」，貼到 Google Classroom 交功課。</li></ol>
-  <div class="idrow"><label for="sid">班別及學號</label><input id="sid" placeholder="例如 6A(01)" maxlength="12" value="${esc(D.id)}"></div>
+  go(`<ol class="steps"><li>逐本主題冊完成練習，進度會自動儲存在這部裝置。</li><li>短答題先自己寫，再對照給分點自評。</li><li>每本主題冊完成後，可重做未掌握的題目。</li></ol>
   <div class="sec">選擇主題冊</div>
   <div class="meta"><span>整體進度</span><span>${n} / ${Q.length} 題</span></div><div class="bar"><i style="width:${n/Q.length*100}%"></i></div>
   ${BK.map(b=>{const l=of(b),d=l.filter(done).length;return `<button class="bk ${d===l.length?'done':''}" data-b="${b}"><span class="n">${b}</span><b>${UNITS[b]}</b><span class="st">${d===l.length?'✓ 已完成':d+' / '+l.length+' 題'}</span></button>`}).join('')}
-  <button class="btn t" id="rp" ${n?'':'disabled'}>查看及複製成績紀錄</button>`);
-  $('sid').oninput=e=>{D.id=e.target.value.trim();save()};
+  ${n?'<button class="btn o" id="rs">清除紀錄，重新開始</button>':''}<a class="btn" style="text-align:center;text-decoration:none" href="../games/">← 返回練習目錄</a>`);
   app.querySelectorAll('.bk').forEach(x=>x.onclick=()=>open(x.dataset.b));
-  $('rp').onclick=report;
+  let arm=0;if($('rs'))$('rs').onclick=()=>{if(!arm){arm=1;$('rs').textContent='再按一次，確定清除所有答案';return}D={a:{}};save();home()};
 }
 function open(b){const l=of(b).filter(q=>!done(q));l.length?run(l,b,false):sum(b)}
 function run(list,b,retry){S={list,b,retry,i:0};show()}
@@ -167,38 +161,9 @@ function sum(b){
   <div class="big">${t.a} / ${t.an}</div><p class="cen" style="margin:4px 0">選擇及名稱題首次答對</p>
   ${t.wn?`<p class="cen" style="margin:4px 0"><b>短答題自評：${t.w} / ${t.wn} 分</b></p>`:''}
   ${todo.length?`<button class="btn" id="re">重做未掌握的題目（${todo.length} 題）</button>`:''}
-  ${nx?`<button class="btn ${todo.length?'o':''}" id="go">繼續：主題冊 ${nx}　${UNITS[nx]}</button>`:'<button class="btn t" id="rp">全部完成，查看及複製成績紀錄</button>'}
+  ${nx?`<button class="btn ${todo.length?'o':''}" id="go">繼續：主題冊 ${nx}　${UNITS[nx]}</button>`:'<div class="fb ok cen"><b class="h">13 本主題冊已全部完成！</b></div>'}
   ${bad.length?`<div class="sec">需要改善的題目</div>${bad.map(q=>`<div class="w"><b>${esc(q.q)}</b><div class="y">你的答案：${esc(D.a[q.id].v)}</div><div class="a">${auto(q)?'正確答案：'+esc(q.a[0]):'參考答案：'+esc(q.m)}</div><div class="mut">${esc(q.e)}${D.a[q.id].fix?'　<b>✓ 重做後已改正</b>':''}</div></div>`).join('')}`:'<p class="cen">全部掌握，做得好！</p>'}`);
-  $('bk').onclick=home;if($('re'))$('re').onclick=()=>run(todo,b,true);if($('go'))$('go').onclick=()=>open(nx);if($('rp'))$('rp').onclick=report;
-}
-function text(){
-  const d=Q.filter(done),dt=new Date(),L=[];
-  L.push('健社科 26/27 Mock1 改善練習　成績紀錄','班別及學號：'+(D.id||'（未填寫）'),`日期：${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}`,`完成題數：${d.length}/${Q.length}`,line(tally(Q)),'','【各主題冊】');
-  BK.forEach(b=>{const l=of(b),n=l.filter(done).length;L.push(n?`${b} ${UNITS[b]}：${line(tally(l))}${n<l.length?`（只完成 ${n}/${l.length} 題）`:''}`:`${b} ${UNITS[b]}：未做`)});
-  const bad=d.filter(q=>auto(q)&&!full(q));
-  L.push('','【首次答錯的題目】');if(!bad.length)L.push('沒有');
-  bad.forEach(q=>L.push(`${q.id}（${q.r}）我的答案：${D.a[q.id].v}｜正確：${q.a[0]}${D.a[q.id].fix?'｜已改正':''}`));
-  const w=d.filter(q=>!auto(q));
-  if(w.length){L.push('','【短答題答案】');w.forEach(q=>{const x=D.a[q.id];L.push(`${q.id} ${q.q}`,`我的答案：${x.v}`,`自評：${x.s}/${q.mx}`);if(x.v2)L.push(`重做：${x.v2}`);L.push('')})}
-  return L.join('\n').trim();
-}
-function report(){
-  const n=Q.length-Q.filter(done).length,b=BK.find(x=>of(x).some(q=>!done(q)));
-  go(`<button class="back" id="bk">← 主題冊目錄</button><div class="sec" style="margin-top:4px">成績紀錄</div>
-  ${n?`<div class="fb bad"><b class="h">尚有 ${n} 題未完成</b>仍可先複製，但交功課前請依老師指示完成。</div>`:'<div class="fb ok"><b class="h">全部完成，做得好！</b></div>'}
-  <div class="idrow" style="margin-bottom:12px"><label for="sid">班別及學號</label><input id="sid" placeholder="例如 6A(01)" maxlength="12" value="${esc(D.id)}"></div>
-  <textarea id="rep" readonly aria-label="成績紀錄"></textarea>
-  <button class="btn t" id="cp">複製成績紀錄</button><p class="cen" id="ms" role="status" style="min-height:1.6em"></p>
-  <div class="fb in"><b class="h">怎樣交功課</b>在 Google Classroom 開啟這份功課 → 加入或建立 → Google 文件 → 貼上紀錄 → 繳交。</div>
-  <button class="btn o" id="rs">清除紀錄，重新開始</button>`);
-  const up=()=>$('rep').value=text();up();
-  $('bk').onclick=home;$('sid').oninput=e=>{D.id=e.target.value.trim();save();up()};
-  $('cp').onclick=async()=>{
-    if(!D.id){$('ms').textContent='請先填寫班別及學號。';$('sid').focus();return}
-    let ok=false;try{await navigator.clipboard.writeText($('rep').value);ok=true}catch(e){$('rep').select();try{ok=document.execCommand('copy')}catch(e){}}
-    $('ms').textContent=ok?'已複製，可以貼到 Google 文件。':'未能自動複製，請長按上方文字，全選後複製。';
-  };
-  let arm=0;$('rs').onclick=()=>{if(!arm){arm=1;$('rs').textContent='再按一次，確定清除所有答案';return}D={id:D.id,a:{}};save();home()};
+  $('bk').onclick=home;if($('re'))$('re').onclick=()=>run(todo,b,true);if($('go'))$('go').onclick=()=>open(nx);
 }
 const h=decodeURIComponent(location.hash.slice(1)).toUpperCase();
 UNITS[h]?open(h):home();
